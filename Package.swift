@@ -11,8 +11,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "libppsspp",
-            url: "https://github.com/Provenance-Emu/Core-PPSSPP/releases/download/v0.1.0/libppsspp.xcframework.zip",
-            checksum: "0000000000000000000000000000000000000000000000000000000000000000"
+            url: "https://github.com/Provenance-Emu/Core-PPSSPP/releases/download/v0.1.1/libppsspp.xcframework.zip",
+            checksum: "82b7887988bf82e151dec8a3a033a6ecfcfd17324e4aab942e206f15333ab64a"
         )
     ]
 )
