@@ -20,17 +20,17 @@ permissions:
 
 jobs:
   package:
-    uses: Provenance-Emu/.github/.github/workflows/build-core.yml@ea8778f9393a415024e690a9d9a9bdd026e9efc8
+    uses: Provenance-Emu/.github/.github/workflows/build-core.yml@1ba2c84c1ce2f740ad5c1a5af6221e3b93ca97bc
     with:
-      tooling-ref: ea8778f9393a415024e690a9d9a9bdd026e9efc8
+      tooling-ref: 1ba2c84c1ce2f740ad5c1a5af6221e3b93ca97bc
 
   release:
     needs: package
     if: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.version != '') }}
-    uses: Provenance-Emu/.github/.github/workflows/release-core.yml@ea8778f9393a415024e690a9d9a9bdd026e9efc8
+    uses: Provenance-Emu/.github/.github/workflows/release-core.yml@1ba2c84c1ce2f740ad5c1a5af6221e3b93ca97bc
     permissions:
       contents: write
     with:
-      tooling-ref: ea8778f9393a415024e690a9d9a9bdd026e9efc8
+      tooling-ref: 1ba2c84c1ce2f740ad5c1a5af6221e3b93ca97bc
       version: ${{ inputs.version }}
       settle-minutes: 5
