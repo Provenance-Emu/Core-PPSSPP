@@ -50,9 +50,12 @@ does today:
 - **OpenGL ES** (`OpenGLES.framework`) on iOS, tvOS and Mac Catalyst.
 - **MoltenVK**, which the Vulkan loader opens at run time.
 
-Keep Provenance's `-unexported_symbol` linker flags for `glslang`, `SPIRV`,
-`spv` and `ppsspp_md5` symbols, which keep PPSSPP's shader compiler apart from
-the copies other cores bring into the same app.
+Link the archive into its own dynamic framework (Provenance's PVPPSSPP-Dynamic)
+and keep Provenance's `-unexported_symbol` linker flags for `glslang`, `SPIRV`,
+`spv` and `ppsspp_md5` symbols there. Those flags only hide the symbols from
+that framework's exports; they do not rename them. Linking this archive
+statically into the same image as another core's copy of glslang would mix the
+two or fail with duplicate symbols.
 
 The host defines what PPSSPP's own platform front ends would. Provenance's
 bridge already does; `smoke/main.cpp` stubs every one of them:
@@ -145,5 +148,8 @@ release; depend on a version tag, not on the branch.
 PPSSPP is licensed under the GNU General Public License version 2 or later
 (`ppsspp/LICENSE.TXT`). The bundled libraries keep their own licenses: BSD,
 MIT, Apache 2.0, zlib-style and the FreeType License. The license files listed in
-`engine.json` ship inside the XCFramework as `LICENSE.txt`. The Khronos headers
-in `provenance/compat/gles` are MIT-licensed.
+`engine.json` ship inside the XCFramework as `LICENSE.txt`. Of the Khronos headers
+in `provenance/compat/gles`, the GLES2/GLES3 API headers (`gl2.h`, `gl2ext.h`,
+`gl3.h`) are MIT, and the EGL and platform headers (`egl.h`, `eglext.h`,
+`eglplatform.h`, `gl2platform.h`, `gl3platform.h`) are Apache-2.0, per their
+SPDX tags; `KHR/khrplatform.h` carries the Khronos MIT-style notice.

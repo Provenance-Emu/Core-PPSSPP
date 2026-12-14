@@ -4,7 +4,8 @@
 // Booting a PSP program needs a memory arena, a GPU backend with a graphics
 // context, flash0 assets and the HLE kernel, so this test stays on the CPU core.
 // It initializes the interpreter, runs a generated integer program frame by
-// frame and checks every register against a C++ model, saves the CPU state,
+// frame and checks every register it writes against a C++ model (and that the
+// others stay zero), saves the CPU state,
 // records the following frames, loads the state, replays them and checks that
 // the replay matches, then shuts the core down. Referencing the CPU core pulls
 // in nearly every object of the archive, so the link also checks the full list
@@ -377,6 +378,9 @@ struct Model {
 		pc += 4 * (u32)(sizeof(kStep) / sizeof(kStep[0]));
 	}
 	bool Matches(const MIPSState &cpu) const {
+		for (int i = 0; i < 32; i++)
+			if (i != T0 && i != T1 && i != S0 && i != S1 && i != S2 && i != S3 && cpu.r[i] != 0)
+				return false;
 		return cpu.r[T0] == t0 && cpu.r[T1] == t1 && cpu.r[S0] == s0 && cpu.r[S1] == s1 &&
 			cpu.r[S2] == s2 && cpu.r[S3] == s3 && cpu.hi == hi && cpu.lo == lo && cpu.pc == pc;
 	}
@@ -420,11 +424,14 @@ int main() {
 
 	std::vector<u8> state;
 	std::vector<u64> recorded;
+	Model saved{};
 	for (int frame = 0; frame < kFrames; frame++) {
 		if (frame == kSaveFrame) {
-			Check(CChunkFileReader::MeasureAndSavePtr(mipsr4k, &state) == CChunkFileReader::ERROR_NONE,
-				"save state");
-			Check(!state.empty(), "save state has data");
+			if (CChunkFileReader::MeasureAndSavePtr(mipsr4k, &state) != CChunkFileReader::ERROR_NONE || state.empty()) {
+				std::fprintf(stderr, "FAIL: save state\n");
+				return 1;
+			}
+			saved = model;
 		}
 		u64 digest = RunFrame(&model);
 		Check(model.Matches(mipsr4k), "interpreter matches the model");
@@ -436,9 +443,15 @@ int main() {
 	// Disturb the CPU, then load the state and replay the recorded frames.
 	u64 before = Digest(mipsr4k);
 	std::memset(mipsr4k.r, 0xA5, sizeof(mipsr4k.r));
+	mipsr4k.hi = mipsr4k.lo = 0xA5A5A5A5u;
+	mipsr4k.pc = 0;
 	std::string error;
-	Check(CChunkFileReader::LoadPtr(state.data(), mipsr4k, &error) == CChunkFileReader::ERROR_NONE, "load state");
-	Check(mipsr4k.r[T0] != 0xA5A5A5A5u, "load state restores registers");
+	if (CChunkFileReader::LoadPtr(state.data(), mipsr4k, &error) != CChunkFileReader::ERROR_NONE) {
+		std::fprintf(stderr, "FAIL: load state: %s\n", error.c_str());
+		return 1;
+	}
+	// Every field the model tracks must come back before any instruction runs.
+	Check(saved.Matches(mipsr4k), "load state restores every register");
 	for (size_t i = 0; i < recorded.size(); i++)
 		Check(RunFrame(nullptr) == recorded[i], "replay matches the recording");
 	Check(Digest(mipsr4k) == before, "replay ends in the same state");
