@@ -103,7 +103,10 @@ OpenGL ES calls the GL backend makes unavailable. Provenance ships PPSSPP only o
   from `Cores/PPSSPP`: the glslang sources PPSSPP builds in place of upstream's
   (`overrides/glslang`), the CMake-generated configuration headers (`config/`),
   `git-version.cpp` and the x86 thunk wrapper. `compat/gles` holds the OpenGL ES
-  fallback described above.
+  fallback described above. The preprocessor in `overrides/glslang` differs
+  from Provenance's copy in one way: its integer arithmetic, shifts, hex string
+  escapes and float exponents no longer overflow, and a skipped `||`/`&&`
+  operand no longer reports division by zero.
 - `engine.json`: source allowlist, compiler flags per library (the definitions
   and include order of each target in Provenance's `Package.swift`), exported
   headers.

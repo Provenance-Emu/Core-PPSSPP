@@ -366,15 +366,17 @@ namespace {
     int op_le(int a, int b) { return a <= b; }
     int op_gt(int a, int b) { return a > b; }
     int op_lt(int a, int b) { return a < b; }
-    int op_shl(int a, int b) { return a << b; }
-    int op_shr(int a, int b) { return a >> b; }
-    int op_add(int a, int b) { return a + b; }
-    int op_sub(int a, int b) { return a - b; }
-    int op_mul(int a, int b) { return a * b; }
+    // Wrapping two's-complement arithmetic, with shift counts masked to 0-31:
+    // plain signed int overflow or an out-of-range shift is undefined in C++.
+    int op_shl(int a, int b) { return (int)((unsigned)a << (b & 31)); }
+    int op_shr(int a, int b) { return a >> (b & 31); }
+    int op_add(int a, int b) { return (int)((unsigned)a + (unsigned)b); }
+    int op_sub(int a, int b) { return (int)((unsigned)a - (unsigned)b); }
+    int op_mul(int a, int b) { return (int)((unsigned)a * (unsigned)b); }
     int op_div(int a, int b) { return a == INT_MIN && b == -1 ? 0 : a / b; }
     int op_mod(int a, int b) { return a == INT_MIN && b == -1 ? 0 : a % b; }
     int op_pos(int a) { return a; }
-    int op_neg(int a) { return -a; }
+    int op_neg(int a) { return (int)(0u - (unsigned)a); }
     int op_cmpl(int a) { return ~a; }
     int op_not(int a) { return !a; }
 
@@ -509,20 +511,22 @@ int TPpContext::eval(int token, int precedence, bool shortCircuit, int& res, boo
             break;
         int leftSide = res;
 
-        // Setup short-circuiting, needed for ES, unless already in a short circuit.
-        // (Once in a short-circuit, can't turn off again, until that whole subexpression is done.
-        if (! shortCircuit) {
-            if ((token == PpAtomOr  && leftSide == 1) ||
-                (token == PpAtomAnd && leftSide == 0))
-                shortCircuit = true;
-        }
+        // Short-circuiting, needed for ES: the right operand is skipped when the
+        // whole expression already is, or when this operator's left side decides it.
+        // The flag is local to the right operand, so later operators in the same
+        // expression are evaluated (and diagnosed) normally.
+        bool const skipRight = shortCircuit ||
+                               (token == PpAtomOr  && leftSide != 0) ||
+                               (token == PpAtomAnd && leftSide == 0);
 
         token = scanToken(ppToken);
-        token = eval(token, binop[op].precedence, shortCircuit, res, err, ppToken);
+        token = eval(token, binop[op].precedence, skipRight, res, err, ppToken);
 
         if (binop[op].op == op_div || binop[op].op == op_mod) {
             if (res == 0) {
-                parseContext.ppError(loc, "division by 0", "preprocessor evaluation", "");
+                // A skipped operand's value can't matter, so only diagnose live ones.
+                if (! shortCircuit)
+                    parseContext.ppError(loc, "division by 0", "preprocessor evaluation", "");
                 res = 1;
             }
         }
@@ -728,14 +732,26 @@ int TPpContext::CPPline(TPpToken* ppToken)
     disableEscapeSequences = false;
     if (! lineErr) {
         lineToken = lineRes;
+        // Adjust in a wider type: the evaluator wraps, so lineRes can sit at INT_MAX
+        // or INT_MIN, and the adjustment or the following newline would overflow.
+        long long line = lineRes;
         if (token == '\n')
-            ++lineRes;
+            ++line;
 
         if (parseContext.lineDirectiveShouldSetNextLine())
-            --lineRes;
-        parseContext.setCurrentLine(lineRes);
+            --line;
+        // Leave half the int range as headroom, so the scanner's own newline
+        // counting after the directive can't overflow either. A rejected
+        // directive changes nothing and doesn't reach the callback.
+        if (line < INT_MIN / 2 || line > INT_MAX / 2) {
+            parseContext.ppError(directiveLoc, "line number out of range", "#line", "");
+            lineErr = true;
+        } else {
+            lineRes = (int)line;
+            parseContext.setCurrentLine(lineRes);
+        }
 
-        if (token != '\n') {
+        if (! lineErr && token != '\n') {
 #ifndef GLSLANG_WEB
             if (token == PpAtomConstString) {
                 parseContext.ppRequireExtensions(directiveLoc, 1, &E_GL_GOOGLE_cpp_style_line_directive, "filename-based #line");
