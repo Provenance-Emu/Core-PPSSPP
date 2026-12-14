@@ -366,15 +366,17 @@ namespace {
     int op_le(int a, int b) { return a <= b; }
     int op_gt(int a, int b) { return a > b; }
     int op_lt(int a, int b) { return a < b; }
-    int op_shl(int a, int b) { return a << b; }
-    int op_shr(int a, int b) { return a >> b; }
-    int op_add(int a, int b) { return a + b; }
-    int op_sub(int a, int b) { return a - b; }
-    int op_mul(int a, int b) { return a * b; }
+    // Wrapping two's-complement arithmetic, with shift counts masked to 0-31:
+    // plain signed int overflow or an out-of-range shift is undefined in C++.
+    int op_shl(int a, int b) { return (int)((unsigned)a << (b & 31)); }
+    int op_shr(int a, int b) { return a >> (b & 31); }
+    int op_add(int a, int b) { return (int)((unsigned)a + (unsigned)b); }
+    int op_sub(int a, int b) { return (int)((unsigned)a - (unsigned)b); }
+    int op_mul(int a, int b) { return (int)((unsigned)a * (unsigned)b); }
     int op_div(int a, int b) { return a == INT_MIN && b == -1 ? 0 : a / b; }
     int op_mod(int a, int b) { return a == INT_MIN && b == -1 ? 0 : a % b; }
     int op_pos(int a) { return a; }
-    int op_neg(int a) { return -a; }
+    int op_neg(int a) { return (int)(0u - (unsigned)a); }
     int op_cmpl(int a) { return ~a; }
     int op_not(int a) { return !a; }
 
@@ -512,7 +514,7 @@ int TPpContext::eval(int token, int precedence, bool shortCircuit, int& res, boo
         // Setup short-circuiting, needed for ES, unless already in a short circuit.
         // (Once in a short-circuit, can't turn off again, until that whole subexpression is done.
         if (! shortCircuit) {
-            if ((token == PpAtomOr  && leftSide == 1) ||
+            if ((token == PpAtomOr  && leftSide != 0) ||
                 (token == PpAtomAnd && leftSide == 0))
                 shortCircuit = true;
         }
@@ -522,7 +524,9 @@ int TPpContext::eval(int token, int precedence, bool shortCircuit, int& res, boo
 
         if (binop[op].op == op_div || binop[op].op == op_mod) {
             if (res == 0) {
-                parseContext.ppError(loc, "division by 0", "preprocessor evaluation", "");
+                // A skipped operand's value can't matter, so only diagnose live ones.
+                if (! shortCircuit)
+                    parseContext.ppError(loc, "division by 0", "preprocessor evaluation", "");
                 res = 1;
             }
         }

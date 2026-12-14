@@ -219,7 +219,10 @@ int TPpContext::lFloatConst(int len, int ch, TPpToken* ppToken)
             }
             if (ch >= '0' && ch <= '9') {
                 while (ch >= '0' && ch <= '9') {
-                    exponent = exponent * 10 + (ch - '0');
+                    // Saturate: anything this large already takes the strtod
+                    // path below, and int overflow would be undefined.
+                    if (exponent < 100000000)
+                        exponent = exponent * 10 + (ch - '0');
                     saveName(ch);
                     ch = getChar();
                 }
@@ -1063,7 +1066,10 @@ int TPpContext::tStringInput::scan(TPpToken* ppToken)
                                         break;
                                     }
                                     numDigits++;
-                                    ch = ch * 0x10 + nextCh;
+                                    // Saturate instead of overflowing int; any
+                                    // value past 0xFF is out of range anyway.
+                                    if (ch <= 0xFFFFFF)
+                                        ch = ch * 0x10 + nextCh;
                                 }
                                 if (numDigits == 0) {
                                     pp->parseContext.ppError(ppToken->loc, "Expected hex value in escape sequence", "string", "");
