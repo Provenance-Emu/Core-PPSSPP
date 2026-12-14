@@ -1,0 +1,4 @@
+[submodule "ppsspp"]
+	path = ppsspp
+	url = https://github.com/Provenance-Emu/ppsspp.git
+	branch = Provenance/develop
