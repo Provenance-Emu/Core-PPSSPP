@@ -1,0 +1,3587 @@
+{
+  "module": "libppsspp",
+  "compiler": "clang",
+  "engine": "ppsspp",
+  "revision": "992efba2b349f56fac223dc4a83941495b35acec",
+  "license": [
+    "ppsspp/LICENSE.TXT",
+    "ppsspp/ext/SPIRV-Cross/LICENSE",
+    "ppsspp/ext/armips/LICENSE.txt",
+    "ppsspp/ext/cityhash/COPYING",
+    "ppsspp/ext/cpu_features/LICENSE",
+    "ppsspp/ext/freetype/LICENSE.TXT",
+    "ppsspp/ext/gason/LICENSE",
+    "ppsspp/ext/glslang/LICENSE.txt",
+    "ppsspp/ext/libchdr/LICENSE.txt",
+    "ppsspp/ext/miniupnp/LICENSE",
+    "ppsspp/ext/snappy/COPYING",
+    "ppsspp/ext/udis86/LICENSE",
+    "ppsspp/ext/zstd/LICENSE"
+  ],
+  "flags": [
+    "-fno-strict-aliasing",
+    "-U__STRICT_ANSI__",
+    "-Wno-everything",
+    "-DGL_ETC1_RGB8_OES=0",
+    "-DMOBILE_DEVICE",
+    "-DPNG_ARM_NEON_OPT=0",
+    "-DUSING_GLES2",
+    "-D__STDC_CONSTANT_MACROS",
+    "-idirafter",
+    "provenance/compat/gles"
+  ],
+  "c_flags": [
+    "-std=gnu11"
+  ],
+  "cxx_flags": [
+    "-std=gnu++17"
+  ],
+  "includes": [],
+  "sources": [
+    "ppsspp/Common/ABI.cpp",
+    "ppsspp/Common/Arm64Emitter.cpp",
+    "ppsspp/Common/ArmCPUDetect.cpp",
+    "ppsspp/Common/ArmEmitter.cpp",
+    "ppsspp/Common/Buffer.cpp",
+    "ppsspp/Common/CPUDetect.cpp",
+    "ppsspp/Common/Crypto/md5.cpp",
+    "ppsspp/Common/Crypto/sha1.cpp",
+    "ppsspp/Common/Crypto/sha256.cpp",
+    "ppsspp/Common/Data/Color/RGBAUtil.cpp",
+    "ppsspp/Common/Data/Convert/ColorConv.cpp",
+    "ppsspp/Common/Data/Convert/SmallDataConvert.cpp",
+    "ppsspp/Common/Data/Encoding/Base64.cpp",
+    "ppsspp/Common/Data/Encoding/Compression.cpp",
+    "ppsspp/Common/Data/Encoding/Utf8.cpp",
+    "ppsspp/Common/Data/Format/DDSLoad.cpp",
+    "ppsspp/Common/Data/Format/IniFile.cpp",
+    "ppsspp/Common/Data/Format/JSONReader.cpp",
+    "ppsspp/Common/Data/Format/JSONWriter.cpp",
+    "ppsspp/Common/Data/Format/PNGLoad.cpp",
+    "ppsspp/Common/Data/Format/RIFF.cpp",
+    "ppsspp/Common/Data/Format/ZIMLoad.cpp",
+    "ppsspp/Common/Data/Format/ZIMSave.cpp",
+    "ppsspp/Common/Data/Hash/Hash.cpp",
+    "ppsspp/Common/Data/Text/I18n.cpp",
+    "ppsspp/Common/Data/Text/Parsers.cpp",
+    "ppsspp/Common/Data/Text/WrapText.cpp",
+    "ppsspp/Common/ExceptionHandlerSetup.cpp",
+    "ppsspp/Common/FakeCPUDetect.cpp",
+    "ppsspp/Common/File/AndroidContentURI.cpp",
+    "ppsspp/Common/File/AndroidStorage.cpp",
+    "ppsspp/Common/File/DirListing.cpp",
+    "ppsspp/Common/File/DiskFree.cpp",
+    "ppsspp/Common/File/FileDescriptor.cpp",
+    "ppsspp/Common/File/FileUtil.cpp",
+    "ppsspp/Common/File/Path.cpp",
+    "ppsspp/Common/File/PathBrowser.cpp",
+    "ppsspp/Common/File/VFS/DirectoryReader.cpp",
+    "ppsspp/Common/File/VFS/SevenZipFileReader.cpp",
+    "ppsspp/Common/File/VFS/VFS.cpp",
+    "ppsspp/Common/File/VFS/ZipFileReader.cpp",
+    "ppsspp/Common/GPU/GPUBackendCommon.cpp",
+    "ppsspp/Common/GPU/OpenGL/DataFormatGL.cpp",
+    "ppsspp/Common/GPU/OpenGL/GLDebugLog.cpp",
+    "ppsspp/Common/GPU/OpenGL/GLFeatures.cpp",
+    "ppsspp/Common/GPU/OpenGL/GLFrameData.cpp",
+    "ppsspp/Common/GPU/OpenGL/GLMemory.cpp",
+    "ppsspp/Common/GPU/OpenGL/GLProfiler.cpp",
+    "ppsspp/Common/GPU/OpenGL/GLQueueRunner.cpp",
+    "ppsspp/Common/GPU/OpenGL/GLRenderManager.cpp",
+    "ppsspp/Common/GPU/OpenGL/GLSLProgram.cpp",
+    "ppsspp/Common/GPU/OpenGL/gl3stub.c",
+    "ppsspp/Common/GPU/OpenGL/thin3d_gl.cpp",
+    "ppsspp/Common/GPU/Shader.cpp",
+    "ppsspp/Common/GPU/ShaderTranslation.cpp",
+    "ppsspp/Common/GPU/ShaderWriter.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanBarrier.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanContext.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanDebug.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanDescSet.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanFrameData.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanFramebuffer.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanImage.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanLoader.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanMemory.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanProfiler.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanQueueRunner.cpp",
+    "ppsspp/Common/GPU/Vulkan/VulkanRenderManager.cpp",
+    "ppsspp/Common/GPU/Vulkan/thin3d_vulkan.cpp",
+    "ppsspp/Common/GPU/thin3d.cpp",
+    "ppsspp/Common/GhidraClient.cpp",
+    "ppsspp/Common/Input/GestureDetector.cpp",
+    "ppsspp/Common/Input/InputState.cpp",
+    "ppsspp/Common/Log.cpp",
+    "ppsspp/Common/Log/ConsoleListener.cpp",
+    "ppsspp/Common/Log/LogManager.cpp",
+    "ppsspp/Common/LogReporting.cpp",
+    "ppsspp/Common/LoongArch64Emitter.cpp",
+    "ppsspp/Common/LoongArchCPUDetect.cpp",
+    "ppsspp/Common/Math/Statistics.cpp",
+    "ppsspp/Common/Math/curves.cpp",
+    "ppsspp/Common/Math/expression_parser.cpp",
+    "ppsspp/Common/Math/lin/matrix4x4.cpp",
+    "ppsspp/Common/Math/lin/vec3.cpp",
+    "ppsspp/Common/Math/math_util.cpp",
+    "ppsspp/Common/MemArenaAndroid.cpp",
+    "ppsspp/Common/MemArenaHorizon.cpp",
+    "ppsspp/Common/MemArenaPosix.cpp",
+    "ppsspp/Common/MemArenaWin32.cpp",
+    "ppsspp/Common/MemoryUtil.cpp",
+    "ppsspp/Common/MemoryUtilHorizon.cpp",
+    "ppsspp/Common/Net/HTTPClient.cpp",
+    "ppsspp/Common/Net/HTTPHeaders.cpp",
+    "ppsspp/Common/Net/HTTPNaettRequest.cpp",
+    "ppsspp/Common/Net/HTTPRequest.cpp",
+    "ppsspp/Common/Net/HTTPServer.cpp",
+    "ppsspp/Common/Net/NetBuffer.cpp",
+    "ppsspp/Common/Net/Resolve.cpp",
+    "ppsspp/Common/Net/Sinks.cpp",
+    "ppsspp/Common/Net/URL.cpp",
+    "ppsspp/Common/Net/WebsocketServer.cpp",
+    "ppsspp/Common/OSVersion.cpp",
+    "ppsspp/Common/Profiler/Profiler.cpp",
+    "ppsspp/Common/Render/AtlasGen.cpp",
+    "ppsspp/Common/Render/DrawBuffer.cpp",
+    "ppsspp/Common/Render/ManagedTexture.cpp",
+    "ppsspp/Common/Render/Text/draw_text.cpp",
+    "ppsspp/Common/Render/Text/draw_text_android.cpp",
+    "ppsspp/Common/Render/Text/draw_text_qt.cpp",
+    "ppsspp/Common/Render/Text/draw_text_sdl.cpp",
+    "ppsspp/Common/Render/Text/draw_text_uwp.cpp",
+    "ppsspp/Common/Render/Text/draw_text_win.cpp",
+    "ppsspp/Common/Render/TextureAtlas.cpp",
+    "ppsspp/Common/RiscVCPUDetect.cpp",
+    "ppsspp/Common/RiscVEmitter.cpp",
+    "ppsspp/Common/Serialize/Serializer.cpp",
+    "ppsspp/Common/StringUtils.cpp",
+    "ppsspp/Common/SysError.cpp",
+    "ppsspp/Common/System/Display.cpp",
+    "ppsspp/Common/System/OSD.cpp",
+    "ppsspp/Common/System/Request.cpp",
+    "ppsspp/Common/Thread/ParallelLoop.cpp",
+    "ppsspp/Common/Thread/ThreadManager.cpp",
+    "ppsspp/Common/Thread/ThreadUtil.cpp",
+    "ppsspp/Common/TimeUtil.cpp",
+    "ppsspp/Common/UI/AsyncImageFileView.cpp",
+    "ppsspp/Common/UI/Context.cpp",
+    "ppsspp/Common/UI/IconCache.cpp",
+    "ppsspp/Common/UI/Notice.cpp",
+    "ppsspp/Common/UI/PopupScreens.cpp",
+    "ppsspp/Common/UI/Root.cpp",
+    "ppsspp/Common/UI/Screen.cpp",
+    "ppsspp/Common/UI/ScrollView.cpp",
+    "ppsspp/Common/UI/TabHolder.cpp",
+    "ppsspp/Common/UI/Tween.cpp",
+    "ppsspp/Common/UI/UI.cpp",
+    "ppsspp/Common/UI/UIScreen.cpp",
+    "ppsspp/Common/UI/View.cpp",
+    "ppsspp/Common/UI/ViewGroup.cpp",
+    "ppsspp/Common/VR/OpenXRLoader.cpp",
+    "ppsspp/Common/VR/PPSSPPVR.cpp",
+    "ppsspp/Common/VR/VRBase.cpp",
+    "ppsspp/Common/VR/VRFramebuffer.cpp",
+    "ppsspp/Common/VR/VRInput.cpp",
+    "ppsspp/Common/VR/VRMath.cpp",
+    "ppsspp/Common/VR/VRRenderer.cpp",
+    "ppsspp/Common/x64Analyzer.cpp",
+    "ppsspp/Common/x64Emitter.cpp",
+    "ppsspp/Core/Compatibility.cpp",
+    "ppsspp/Core/Config.cpp",
+    "ppsspp/Core/ConfigSettings.cpp",
+    "ppsspp/Core/ControlMapper.cpp",
+    "ppsspp/Core/Core.cpp",
+    "ppsspp/Core/CoreTiming.cpp",
+    "ppsspp/Core/CwCheat.cpp",
+    "ppsspp/Core/Debugger/Breakpoints.cpp",
+    "ppsspp/Core/Debugger/DisassemblyManager.cpp",
+    "ppsspp/Core/Debugger/MemBlockInfo.cpp",
+    "ppsspp/Core/Debugger/SymbolMap.cpp",
+    "ppsspp/Core/Debugger/WebSocket.cpp",
+    "ppsspp/Core/Debugger/WebSocket/BreakpointSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/CPUCoreSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/ClientConfigSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/DisasmSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/GPUBufferSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/GPURecordSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/GPUStatsSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/GameBroadcaster.cpp",
+    "ppsspp/Core/Debugger/WebSocket/GameSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/HLESubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/InputBroadcaster.cpp",
+    "ppsspp/Core/Debugger/WebSocket/InputSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/LogBroadcaster.cpp",
+    "ppsspp/Core/Debugger/WebSocket/MemoryInfoSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/MemorySubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/ReplaySubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/SteppingBroadcaster.cpp",
+    "ppsspp/Core/Debugger/WebSocket/SteppingSubscriber.cpp",
+    "ppsspp/Core/Debugger/WebSocket/WebSocketUtils.cpp",
+    "ppsspp/Core/Dialog/PSPDialog.cpp",
+    "ppsspp/Core/Dialog/PSPGamedataInstallDialog.cpp",
+    "ppsspp/Core/Dialog/PSPMsgDialog.cpp",
+    "ppsspp/Core/Dialog/PSPNetconfDialog.cpp",
+    "ppsspp/Core/Dialog/PSPNpSigninDialog.cpp",
+    "ppsspp/Core/Dialog/PSPOskConstants.cpp",
+    "ppsspp/Core/Dialog/PSPOskDialog.cpp",
+    "ppsspp/Core/Dialog/PSPPlaceholderDialog.cpp",
+    "ppsspp/Core/Dialog/PSPSaveDialog.cpp",
+    "ppsspp/Core/Dialog/PSPScreenshotDialog.cpp",
+    "ppsspp/Core/Dialog/SavedataParam.cpp",
+    "ppsspp/Core/ELF/ElfReader.cpp",
+    "ppsspp/Core/ELF/PBPReader.cpp",
+    "ppsspp/Core/ELF/ParamSFO.cpp",
+    "ppsspp/Core/ELF/PrxDecrypter.cpp",
+    "ppsspp/Core/FileLoaders/CachingFileLoader.cpp",
+    "ppsspp/Core/FileLoaders/DiskCachingFileLoader.cpp",
+    "ppsspp/Core/FileLoaders/HTTPFileLoader.cpp",
+    "ppsspp/Core/FileLoaders/LocalFileLoader.cpp",
+    "ppsspp/Core/FileLoaders/RamCachingFileLoader.cpp",
+    "ppsspp/Core/FileLoaders/RetryingFileLoader.cpp",
+    "ppsspp/Core/FileLoaders/ZipFileLoader.cpp",
+    "ppsspp/Core/FileSystems/BlobFileSystem.cpp",
+    "ppsspp/Core/FileSystems/BlockDevices.cpp",
+    "ppsspp/Core/FileSystems/DirectoryFileSystem.cpp",
+    "ppsspp/Core/FileSystems/FileSystem.cpp",
+    "ppsspp/Core/FileSystems/ISOFileSystem.cpp",
+    "ppsspp/Core/FileSystems/MetaFileSystem.cpp",
+    "ppsspp/Core/FileSystems/VirtualDiscFileSystem.cpp",
+    "ppsspp/Core/FileSystems/tlzrc.cpp",
+    "ppsspp/Core/Font/PGF.cpp",
+    "ppsspp/Core/FrameTiming.cpp",
+    "ppsspp/Core/HDRemaster.cpp",
+    "ppsspp/Core/HLE/AtracCtx.cpp",
+    "ppsspp/Core/HLE/AtracCtx2.cpp",
+    "ppsspp/Core/HLE/HLE.cpp",
+    "ppsspp/Core/HLE/HLEHelperThread.cpp",
+    "ppsspp/Core/HLE/HLETables.cpp",
+    "ppsspp/Core/HLE/KUBridge.cpp",
+    "ppsspp/Core/HLE/NetAdhocCommon.cpp",
+    "ppsspp/Core/HLE/NetInetConstants.cpp",
+    "ppsspp/Core/HLE/Plugins.cpp",
+    "ppsspp/Core/HLE/ReplaceTables.cpp",
+    "ppsspp/Core/HLE/SocketManager.cpp",
+    "ppsspp/Core/HLE/__sceAudio.cpp",
+    "ppsspp/Core/HLE/proAdhoc.cpp",
+    "ppsspp/Core/HLE/proAdhocServer.cpp",
+    "ppsspp/Core/HLE/sceAac.cpp",
+    "ppsspp/Core/HLE/sceAdler.cpp",
+    "ppsspp/Core/HLE/sceAtrac.cpp",
+    "ppsspp/Core/HLE/sceAudio.cpp",
+    "ppsspp/Core/HLE/sceAudioRouting.cpp",
+    "ppsspp/Core/HLE/sceAudiocodec.cpp",
+    "ppsspp/Core/HLE/sceCcc.cpp",
+    "ppsspp/Core/HLE/sceChnnlsv.cpp",
+    "ppsspp/Core/HLE/sceCtrl.cpp",
+    "ppsspp/Core/HLE/sceDeflt.cpp",
+    "ppsspp/Core/HLE/sceDisplay.cpp",
+    "ppsspp/Core/HLE/sceDmac.cpp",
+    "ppsspp/Core/HLE/sceFont.cpp",
+    "ppsspp/Core/HLE/sceG729.cpp",
+    "ppsspp/Core/HLE/sceGameUpdate.cpp",
+    "ppsspp/Core/HLE/sceGe.cpp",
+    "ppsspp/Core/HLE/sceHeap.cpp",
+    "ppsspp/Core/HLE/sceHprm.cpp",
+    "ppsspp/Core/HLE/sceHttp.cpp",
+    "ppsspp/Core/HLE/sceImpose.cpp",
+    "ppsspp/Core/HLE/sceIo.cpp",
+    "ppsspp/Core/HLE/sceJpeg.cpp",
+    "ppsspp/Core/HLE/sceKernel.cpp",
+    "ppsspp/Core/HLE/sceKernelAlarm.cpp",
+    "ppsspp/Core/HLE/sceKernelEventFlag.cpp",
+    "ppsspp/Core/HLE/sceKernelHeap.cpp",
+    "ppsspp/Core/HLE/sceKernelInterrupt.cpp",
+    "ppsspp/Core/HLE/sceKernelMbx.cpp",
+    "ppsspp/Core/HLE/sceKernelMemory.cpp",
+    "ppsspp/Core/HLE/sceKernelModule.cpp",
+    "ppsspp/Core/HLE/sceKernelMsgPipe.cpp",
+    "ppsspp/Core/HLE/sceKernelMutex.cpp",
+    "ppsspp/Core/HLE/sceKernelSemaphore.cpp",
+    "ppsspp/Core/HLE/sceKernelThread.cpp",
+    "ppsspp/Core/HLE/sceKernelTime.cpp",
+    "ppsspp/Core/HLE/sceKernelVTimer.cpp",
+    "ppsspp/Core/HLE/sceMd5.cpp",
+    "ppsspp/Core/HLE/sceMp3.cpp",
+    "ppsspp/Core/HLE/sceMp4.cpp",
+    "ppsspp/Core/HLE/sceMpeg.cpp",
+    "ppsspp/Core/HLE/sceMt19937.cpp",
+    "ppsspp/Core/HLE/sceNet.cpp",
+    "ppsspp/Core/HLE/sceNetAdhoc.cpp",
+    "ppsspp/Core/HLE/sceNetAdhocMatching.cpp",
+    "ppsspp/Core/HLE/sceNetApctl.cpp",
+    "ppsspp/Core/HLE/sceNetInet.cpp",
+    "ppsspp/Core/HLE/sceNetResolver.cpp",
+    "ppsspp/Core/HLE/sceNet_lib.cpp",
+    "ppsspp/Core/HLE/sceNp.cpp",
+    "ppsspp/Core/HLE/sceNp2.cpp",
+    "ppsspp/Core/HLE/sceOpenPSID.cpp",
+    "ppsspp/Core/HLE/sceP3da.cpp",
+    "ppsspp/Core/HLE/sceParseHttp.cpp",
+    "ppsspp/Core/HLE/sceParseUri.cpp",
+    "ppsspp/Core/HLE/scePauth.cpp",
+    "ppsspp/Core/HLE/scePower.cpp",
+    "ppsspp/Core/HLE/scePsmf.cpp",
+    "ppsspp/Core/HLE/scePspNpDrm_user.cpp",
+    "ppsspp/Core/HLE/sceReg.cpp",
+    "ppsspp/Core/HLE/sceRtc.cpp",
+    "ppsspp/Core/HLE/sceSas.cpp",
+    "ppsspp/Core/HLE/sceSfmt19937.cpp",
+    "ppsspp/Core/HLE/sceSha256.cpp",
+    "ppsspp/Core/HLE/sceSircs.cpp",
+    "ppsspp/Core/HLE/sceSsl.cpp",
+    "ppsspp/Core/HLE/sceUmd.cpp",
+    "ppsspp/Core/HLE/sceUsb.cpp",
+    "ppsspp/Core/HLE/sceUsbAcc.cpp",
+    "ppsspp/Core/HLE/sceUsbCam.cpp",
+    "ppsspp/Core/HLE/sceUsbGps.cpp",
+    "ppsspp/Core/HLE/sceUsbMic.cpp",
+    "ppsspp/Core/HLE/sceUtility.cpp",
+    "ppsspp/Core/HLE/sceVaudio.cpp",
+    "ppsspp/Core/HW/AsyncIOManager.cpp",
+    "ppsspp/Core/HW/Atrac3Standalone.cpp",
+    "ppsspp/Core/HW/BufferQueue.cpp",
+    "ppsspp/Core/HW/Camera.cpp",
+    "ppsspp/Core/HW/Display.cpp",
+    "ppsspp/Core/HW/GranularMixer.cpp",
+    "ppsspp/Core/HW/MediaEngine.cpp",
+    "ppsspp/Core/HW/MemoryStick.cpp",
+    "ppsspp/Core/HW/MpegDemux.cpp",
+    "ppsspp/Core/HW/SasAudio.cpp",
+    "ppsspp/Core/HW/SasReverb.cpp",
+    "ppsspp/Core/HW/SimpleAudioDec.cpp",
+    "ppsspp/Core/HW/StereoResampler.cpp",
+    "ppsspp/Core/Instance.cpp",
+    "ppsspp/Core/KeyMap.cpp",
+    "ppsspp/Core/KeyMapDefaults.cpp",
+    "ppsspp/Core/Loaders.cpp",
+    "ppsspp/Core/LuaContext.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmAsm.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmCompALU.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmCompBranch.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmCompFPU.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmCompLoadStore.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmCompReplace.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmCompVFPU.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmJit.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmRegCache.cpp",
+    "ppsspp/Core/MIPS/ARM/ArmRegCacheFPU.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64Asm.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64CompALU.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64CompBranch.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64CompFPU.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64CompLoadStore.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64CompReplace.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64CompVFPU.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRAsm.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRCompALU.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRCompBranch.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRCompFPU.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRCompLoadStore.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRCompSystem.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRCompVec.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRJit.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64IRRegCache.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64Jit.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64RegCache.cpp",
+    "ppsspp/Core/MIPS/ARM64/Arm64RegCacheFPU.cpp",
+    "ppsspp/Core/MIPS/IR/IRAnalysis.cpp",
+    "ppsspp/Core/MIPS/IR/IRCompALU.cpp",
+    "ppsspp/Core/MIPS/IR/IRCompBranch.cpp",
+    "ppsspp/Core/MIPS/IR/IRCompFPU.cpp",
+    "ppsspp/Core/MIPS/IR/IRCompLoadStore.cpp",
+    "ppsspp/Core/MIPS/IR/IRCompVFPU.cpp",
+    "ppsspp/Core/MIPS/IR/IRFrontend.cpp",
+    "ppsspp/Core/MIPS/IR/IRInst.cpp",
+    "ppsspp/Core/MIPS/IR/IRInterpreter.cpp",
+    "ppsspp/Core/MIPS/IR/IRJit.cpp",
+    "ppsspp/Core/MIPS/IR/IRNativeCommon.cpp",
+    "ppsspp/Core/MIPS/IR/IRPassSimplify.cpp",
+    "ppsspp/Core/MIPS/IR/IRRegCache.cpp",
+    "ppsspp/Core/MIPS/JitCommon/JitBlockCache.cpp",
+    "ppsspp/Core/MIPS/JitCommon/JitCommon.cpp",
+    "ppsspp/Core/MIPS/JitCommon/JitState.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64Asm.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64CompALU.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64CompBranch.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64CompFPU.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64CompLoadStore.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64CompSystem.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64CompVec.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64Jit.cpp",
+    "ppsspp/Core/MIPS/LoongArch64/LoongArch64RegCache.cpp",
+    "ppsspp/Core/MIPS/MIPS.cpp",
+    "ppsspp/Core/MIPS/MIPSAnalyst.cpp",
+    "ppsspp/Core/MIPS/MIPSAsm.cpp",
+    "ppsspp/Core/MIPS/MIPSCodeUtils.cpp",
+    "ppsspp/Core/MIPS/MIPSDebugInterface.cpp",
+    "ppsspp/Core/MIPS/MIPSDis.cpp",
+    "ppsspp/Core/MIPS/MIPSDisVFPU.cpp",
+    "ppsspp/Core/MIPS/MIPSInt.cpp",
+    "ppsspp/Core/MIPS/MIPSIntVFPU.cpp",
+    "ppsspp/Core/MIPS/MIPSStackWalk.cpp",
+    "ppsspp/Core/MIPS/MIPSTables.cpp",
+    "ppsspp/Core/MIPS/MIPSTracer.cpp",
+    "ppsspp/Core/MIPS/MIPSVFPUFallbacks.cpp",
+    "ppsspp/Core/MIPS/MIPSVFPUUtils.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVAsm.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVCompALU.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVCompBranch.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVCompFPU.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVCompLoadStore.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVCompSystem.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVCompVec.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVJit.cpp",
+    "ppsspp/Core/MIPS/RiscV/RiscVRegCache.cpp",
+    "ppsspp/Core/MIPS/fake/FakeJit.cpp",
+    "ppsspp/Core/MIPS/x86/Asm.cpp",
+    "ppsspp/Core/MIPS/x86/CompALU.cpp",
+    "ppsspp/Core/MIPS/x86/CompBranch.cpp",
+    "ppsspp/Core/MIPS/x86/CompFPU.cpp",
+    "ppsspp/Core/MIPS/x86/CompLoadStore.cpp",
+    "ppsspp/Core/MIPS/x86/CompReplace.cpp",
+    "ppsspp/Core/MIPS/x86/CompVFPU.cpp",
+    "ppsspp/Core/MIPS/x86/Jit.cpp",
+    "ppsspp/Core/MIPS/x86/JitSafeMem.cpp",
+    "ppsspp/Core/MIPS/x86/RegCache.cpp",
+    "ppsspp/Core/MIPS/x86/RegCacheFPU.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRAsm.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRCompALU.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRCompBranch.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRCompFPU.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRCompLoadStore.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRCompSystem.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRCompVec.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRJit.cpp",
+    "ppsspp/Core/MIPS/x86/X64IRRegCache.cpp",
+    "ppsspp/Core/MemFault.cpp",
+    "ppsspp/Core/MemMap.cpp",
+    "ppsspp/Core/MemMapFunctions.cpp",
+    "ppsspp/Core/PSPLoaders.cpp",
+    "ppsspp/Core/Replay.cpp",
+    "ppsspp/Core/Reporting.cpp",
+    "ppsspp/Core/RetroAchievements.cpp",
+    "ppsspp/Core/SaveState.cpp",
+    "ppsspp/Core/SaveStateRewind.cpp",
+    "ppsspp/Core/Screenshot.cpp",
+    "ppsspp/Core/System.cpp",
+    "ppsspp/Core/TiltEventProcessor.cpp",
+    "ppsspp/Core/Util/AtracTrack.cpp",
+    "ppsspp/Core/Util/AudioFormat.cpp",
+    "ppsspp/Core/Util/BlockAllocator.cpp",
+    "ppsspp/Core/Util/DisArm64.cpp",
+    "ppsspp/Core/Util/GameDB.cpp",
+    "ppsspp/Core/Util/GameManager.cpp",
+    "ppsspp/Core/Util/MemStick.cpp",
+    "ppsspp/Core/Util/PPGeDraw.cpp",
+    "ppsspp/Core/Util/PathUtil.cpp",
+    "ppsspp/Core/Util/PortManager.cpp",
+    "ppsspp/Core/Util/RecentFiles.cpp",
+    "ppsspp/Core/Util/VideoPlayer.cpp",
+    "ppsspp/Core/WebServer.cpp",
+    "ppsspp/GPU/Common/DepalettizeShaderCommon.cpp",
+    "ppsspp/GPU/Common/DepthBufferCommon.cpp",
+    "ppsspp/GPU/Common/DepthRaster.cpp",
+    "ppsspp/GPU/Common/Draw2D.cpp",
+    "ppsspp/GPU/Common/DrawEngineCommon.cpp",
+    "ppsspp/GPU/Common/FragmentShaderGenerator.cpp",
+    "ppsspp/GPU/Common/FramebufferManagerCommon.cpp",
+    "ppsspp/GPU/Common/GPUDebugInterface.cpp",
+    "ppsspp/GPU/Common/GPUStateUtils.cpp",
+    "ppsspp/GPU/Common/GeometryShaderGenerator.cpp",
+    "ppsspp/GPU/Common/IndexGenerator.cpp",
+    "ppsspp/GPU/Common/PostShader.cpp",
+    "ppsspp/GPU/Common/PresentationCommon.cpp",
+    "ppsspp/GPU/Common/ReinterpretFramebuffer.cpp",
+    "ppsspp/GPU/Common/ReplacedTexture.cpp",
+    "ppsspp/GPU/Common/ShaderCommon.cpp",
+    "ppsspp/GPU/Common/ShaderId.cpp",
+    "ppsspp/GPU/Common/ShaderUniforms.cpp",
+    "ppsspp/GPU/Common/SoftwareTransformCommon.cpp",
+    "ppsspp/GPU/Common/SplineCommon.cpp",
+    "ppsspp/GPU/Common/StencilCommon.cpp",
+    "ppsspp/GPU/Common/TextureCacheCommon.cpp",
+    "ppsspp/GPU/Common/TextureDecoder.cpp",
+    "ppsspp/GPU/Common/TextureReplacer.cpp",
+    "ppsspp/GPU/Common/TextureScalerCommon.cpp",
+    "ppsspp/GPU/Common/TextureShaderCommon.cpp",
+    "ppsspp/GPU/Common/TransformCommon.cpp",
+    "ppsspp/GPU/Common/VertexDecoderArm.cpp",
+    "ppsspp/GPU/Common/VertexDecoderArm64.cpp",
+    "ppsspp/GPU/Common/VertexDecoderCommon.cpp",
+    "ppsspp/GPU/Common/VertexDecoderHandwritten.cpp",
+    "ppsspp/GPU/Common/VertexDecoderLoongArch64.cpp",
+    "ppsspp/GPU/Common/VertexDecoderRiscV.cpp",
+    "ppsspp/GPU/Common/VertexDecoderX86.cpp",
+    "ppsspp/GPU/Common/VertexShaderGenerator.cpp",
+    "ppsspp/GPU/Debugger/Breakpoints.cpp",
+    "ppsspp/GPU/Debugger/Debugger.cpp",
+    "ppsspp/GPU/Debugger/GECommandTable.cpp",
+    "ppsspp/GPU/Debugger/Playback.cpp",
+    "ppsspp/GPU/Debugger/Record.cpp",
+    "ppsspp/GPU/Debugger/State.cpp",
+    "ppsspp/GPU/Debugger/Stepping.cpp",
+    "ppsspp/GPU/GLES/DrawEngineGLES.cpp",
+    "ppsspp/GPU/GLES/FragmentTestCacheGLES.cpp",
+    "ppsspp/GPU/GLES/FramebufferManagerGLES.cpp",
+    "ppsspp/GPU/GLES/GPU_GLES.cpp",
+    "ppsspp/GPU/GLES/ShaderManagerGLES.cpp",
+    "ppsspp/GPU/GLES/StateMappingGLES.cpp",
+    "ppsspp/GPU/GLES/StencilBufferGLES.cpp",
+    "ppsspp/GPU/GLES/TextureCacheGLES.cpp",
+    "ppsspp/GPU/GPU.cpp",
+    "ppsspp/GPU/GPUCommon.cpp",
+    "ppsspp/GPU/GPUCommonHW.cpp",
+    "ppsspp/GPU/GPUState.cpp",
+    "ppsspp/GPU/GeConstants.cpp",
+    "ppsspp/GPU/GeDisasm.cpp",
+    "ppsspp/GPU/Math3D.cpp",
+    "ppsspp/GPU/Software/BinManager.cpp",
+    "ppsspp/GPU/Software/Clipper.cpp",
+    "ppsspp/GPU/Software/DrawPixel.cpp",
+    "ppsspp/GPU/Software/DrawPixelX86.cpp",
+    "ppsspp/GPU/Software/FuncId.cpp",
+    "ppsspp/GPU/Software/Lighting.cpp",
+    "ppsspp/GPU/Software/Rasterizer.cpp",
+    "ppsspp/GPU/Software/RasterizerRectangle.cpp",
+    "ppsspp/GPU/Software/RasterizerRegCache.cpp",
+    "ppsspp/GPU/Software/Sampler.cpp",
+    "ppsspp/GPU/Software/SamplerX86.cpp",
+    "ppsspp/GPU/Software/SoftGpu.cpp",
+    "ppsspp/GPU/Software/TransformUnit.cpp",
+    "ppsspp/GPU/Vulkan/DebugVisVulkan.cpp",
+    "ppsspp/GPU/Vulkan/DrawEngineVulkan.cpp",
+    "ppsspp/GPU/Vulkan/FramebufferManagerVulkan.cpp",
+    "ppsspp/GPU/Vulkan/GPU_Vulkan.cpp",
+    "ppsspp/GPU/Vulkan/PipelineManagerVulkan.cpp",
+    "ppsspp/GPU/Vulkan/ShaderManagerVulkan.cpp",
+    "ppsspp/GPU/Vulkan/StateMappingVulkan.cpp",
+    "ppsspp/GPU/Vulkan/TextureCacheVulkan.cpp",
+    "ppsspp/GPU/Vulkan/VulkanUtil.cpp",
+    "ppsspp/UI/AdhocServerScreen.cpp",
+    "ppsspp/UI/AudioCommon.cpp",
+    "ppsspp/UI/Background.cpp",
+    "ppsspp/UI/BackgroundAudio.cpp",
+    "ppsspp/UI/BaseScreens.cpp",
+    "ppsspp/UI/ChatScreen.cpp",
+    "ppsspp/UI/ControlMappingScreen.cpp",
+    "ppsspp/UI/CustomButtonMappingScreen.cpp",
+    "ppsspp/UI/CwCheatScreen.cpp",
+    "ppsspp/UI/DebugOverlay.cpp",
+    "ppsspp/UI/DevScreens.cpp",
+    "ppsspp/UI/DeveloperToolsScreen.cpp",
+    "ppsspp/UI/DiscordIntegration.cpp",
+    "ppsspp/UI/DisplayLayoutScreen.cpp",
+    "ppsspp/UI/DriverManagerScreen.cpp",
+    "ppsspp/UI/EmuScreen.cpp",
+    "ppsspp/UI/GPUDriverTestScreen.cpp",
+    "ppsspp/UI/GameBrowser.cpp",
+    "ppsspp/UI/GameInfoCache.cpp",
+    "ppsspp/UI/GameScreen.cpp",
+    "ppsspp/UI/GameSettingsScreen.cpp",
+    "ppsspp/UI/GamepadEmu.cpp",
+    "ppsspp/UI/IAPScreen.cpp",
+    "ppsspp/UI/ImDebugger/ImConsole.cpp",
+    "ppsspp/UI/ImDebugger/ImDebugger.cpp",
+    "ppsspp/UI/ImDebugger/ImDisasmView.cpp",
+    "ppsspp/UI/ImDebugger/ImGe.cpp",
+    "ppsspp/UI/ImDebugger/ImJitViewer.cpp",
+    "ppsspp/UI/ImDebugger/ImMemView.cpp",
+    "ppsspp/UI/ImDebugger/ImStructViewer.cpp",
+    "ppsspp/UI/InstallZipScreen.cpp",
+    "ppsspp/UI/JitCompareScreen.cpp",
+    "ppsspp/UI/JoystickHistoryView.cpp",
+    "ppsspp/UI/MainScreen.cpp",
+    "ppsspp/UI/MemStickScreen.cpp",
+    "ppsspp/UI/MiscScreens.cpp",
+    "ppsspp/UI/MiscViews.cpp",
+    "ppsspp/UI/NativeApp.cpp",
+    "ppsspp/UI/OnScreenDisplay.cpp",
+    "ppsspp/UI/PauseScreen.cpp",
+    "ppsspp/UI/ProfilerDraw.cpp",
+    "ppsspp/UI/RemoteISOScreen.cpp",
+    "ppsspp/UI/ReportScreen.cpp",
+    "ppsspp/UI/RetroAchievementScreens.cpp",
+    "ppsspp/UI/SavedataScreen.cpp",
+    "ppsspp/UI/SimpleDialogScreen.cpp",
+    "ppsspp/UI/Store.cpp",
+    "ppsspp/UI/SystemInfoScreen.cpp",
+    "ppsspp/UI/TabbedDialogScreen.cpp",
+    "ppsspp/UI/Theme.cpp",
+    "ppsspp/UI/TiltAnalogSettingsScreen.cpp",
+    "ppsspp/UI/TouchControlLayoutScreen.cpp",
+    "ppsspp/UI/TouchControlVisibilityScreen.cpp",
+    "ppsspp/UI/UIAtlas.cpp",
+    "ppsspp/UI/UploadScreen.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_cfg.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_cpp.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_cross.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_cross_parsed_ir.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_cross_util.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_glsl.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_hlsl.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_msl.cpp",
+    "ppsspp/ext/SPIRV-Cross/spirv_parser.cpp",
+    "ppsspp/ext/aemu_postoffice/client/delay_impl_cpp.cpp",
+    "ppsspp/ext/aemu_postoffice/client/log_impl_ppsspp.cpp",
+    "ppsspp/ext/aemu_postoffice/client/mutex_impl_cpp.cpp",
+    "ppsspp/ext/aemu_postoffice/client/postoffice.c",
+    "ppsspp/ext/aemu_postoffice/client/postoffice_mem_stdc.c",
+    "ppsspp/ext/aemu_postoffice/client/sock_impl_linux.c",
+    "ppsspp/ext/armips/Archs/ARM/Arm.cpp",
+    "ppsspp/ext/armips/Archs/ARM/ArmElfRelocator.cpp",
+    "ppsspp/ext/armips/Archs/ARM/ArmExpressionFunctions.cpp",
+    "ppsspp/ext/armips/Archs/ARM/ArmOpcodes.cpp",
+    "ppsspp/ext/armips/Archs/ARM/ArmParser.cpp",
+    "ppsspp/ext/armips/Archs/ARM/CArmInstruction.cpp",
+    "ppsspp/ext/armips/Archs/ARM/CThumbInstruction.cpp",
+    "ppsspp/ext/armips/Archs/ARM/Pool.cpp",
+    "ppsspp/ext/armips/Archs/ARM/ThumbOpcodes.cpp",
+    "ppsspp/ext/armips/Archs/Architecture.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/CMipsInstruction.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/Mips.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/MipsElfFile.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/MipsElfRelocator.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/MipsExpressionFunctions.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/MipsMacros.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/MipsOpcodes.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/MipsParser.cpp",
+    "ppsspp/ext/armips/Archs/MIPS/PsxRelocator.cpp",
+    "ppsspp/ext/armips/Archs/SuperH/CShInstruction.cpp",
+    "ppsspp/ext/armips/Archs/SuperH/ShElfRelocator.cpp",
+    "ppsspp/ext/armips/Archs/SuperH/ShExpressionFunctions.cpp",
+    "ppsspp/ext/armips/Archs/SuperH/ShOpcodes.cpp",
+    "ppsspp/ext/armips/Archs/SuperH/ShParser.cpp",
+    "ppsspp/ext/armips/Archs/SuperH/SuperH.cpp",
+    "ppsspp/ext/armips/Commands/CAssemblerCommand.cpp",
+    "ppsspp/ext/armips/Commands/CAssemblerLabel.cpp",
+    "ppsspp/ext/armips/Commands/CDirectiveArea.cpp",
+    "ppsspp/ext/armips/Commands/CDirectiveConditional.cpp",
+    "ppsspp/ext/armips/Commands/CDirectiveData.cpp",
+    "ppsspp/ext/armips/Commands/CDirectiveFile.cpp",
+    "ppsspp/ext/armips/Commands/CDirectiveMessage.cpp",
+    "ppsspp/ext/armips/Commands/CommandSequence.cpp",
+    "ppsspp/ext/armips/Core/Allocations.cpp",
+    "ppsspp/ext/armips/Core/Assembler.cpp",
+    "ppsspp/ext/armips/Core/Common.cpp",
+    "ppsspp/ext/armips/Core/ELF/ElfFile.cpp",
+    "ppsspp/ext/armips/Core/ELF/ElfRelocator.cpp",
+    "ppsspp/ext/armips/Core/Expression.cpp",
+    "ppsspp/ext/armips/Core/ExpressionFunctionHandler.cpp",
+    "ppsspp/ext/armips/Core/ExpressionFunctions.cpp",
+    "ppsspp/ext/armips/Core/FileManager.cpp",
+    "ppsspp/ext/armips/Core/Misc.cpp",
+    "ppsspp/ext/armips/Core/SymbolData.cpp",
+    "ppsspp/ext/armips/Core/SymbolTable.cpp",
+    "ppsspp/ext/armips/Core/Types.cpp",
+    "ppsspp/ext/armips/Parser/DirectivesParser.cpp",
+    "ppsspp/ext/armips/Parser/ExpressionParser.cpp",
+    "ppsspp/ext/armips/Parser/Parser.cpp",
+    "ppsspp/ext/armips/Parser/Tokenizer.cpp",
+    "ppsspp/ext/armips/Util/ByteArray.cpp",
+    "ppsspp/ext/armips/Util/CRC.cpp",
+    "ppsspp/ext/armips/Util/EncodingTable.cpp",
+    "ppsspp/ext/armips/Util/FileClasses.cpp",
+    "ppsspp/ext/armips/Util/FileSystem.cpp",
+    "ppsspp/ext/armips/Util/Util.cpp",
+    "ppsspp/ext/at3_standalone/atrac.cpp",
+    "ppsspp/ext/at3_standalone/atrac3.cpp",
+    "ppsspp/ext/at3_standalone/atrac3plus.cpp",
+    "ppsspp/ext/at3_standalone/atrac3plusdec.cpp",
+    "ppsspp/ext/at3_standalone/atrac3plusdsp.cpp",
+    "ppsspp/ext/at3_standalone/compat.cpp",
+    "ppsspp/ext/at3_standalone/fft.cpp",
+    "ppsspp/ext/at3_standalone/get_bits.cpp",
+    "ppsspp/ext/at3_standalone/mem.cpp",
+    "ppsspp/ext/basis_universal/basisu_transcoder.cpp",
+    "ppsspp/ext/cityhash/city.cpp",
+    "ppsspp/ext/cpu_features/src/filesystem.c",
+    "ppsspp/ext/cpu_features/src/hwcaps.c",
+    "ppsspp/ext/cpu_features/src/impl_aarch64_linux_or_android.c",
+    "ppsspp/ext/cpu_features/src/impl_aarch64_macos_or_iphone.c",
+    "ppsspp/ext/cpu_features/src/impl_aarch64_windows.c",
+    "ppsspp/ext/cpu_features/src/impl_arm_linux_or_android.c",
+    "ppsspp/ext/cpu_features/src/impl_loongarch_linux.c",
+    "ppsspp/ext/cpu_features/src/impl_mips_linux_or_android.c",
+    "ppsspp/ext/cpu_features/src/impl_ppc_linux.c",
+    "ppsspp/ext/cpu_features/src/impl_riscv_linux.c",
+    "ppsspp/ext/cpu_features/src/impl_s390x_linux.c",
+    "ppsspp/ext/cpu_features/src/impl_x86_freebsd.c",
+    "ppsspp/ext/cpu_features/src/impl_x86_linux_or_android.c",
+    "ppsspp/ext/cpu_features/src/impl_x86_macos.c",
+    "ppsspp/ext/cpu_features/src/impl_x86_windows.c",
+    "ppsspp/ext/cpu_features/src/stack_line_reader.c",
+    "ppsspp/ext/cpu_features/src/string_view.c",
+    "ppsspp/ext/disarm.cpp",
+    "ppsspp/ext/freetype/builds/unix/ftsystem.c",
+    "ppsspp/ext/freetype/src/autofit/autofit.c",
+    "ppsspp/ext/freetype/src/base/ftbase.c",
+    "ppsspp/ext/freetype/src/base/ftbbox.c",
+    "ppsspp/ext/freetype/src/base/ftbdf.c",
+    "ppsspp/ext/freetype/src/base/ftbitmap.c",
+    "ppsspp/ext/freetype/src/base/ftcid.c",
+    "ppsspp/ext/freetype/src/base/ftdebug.c",
+    "ppsspp/ext/freetype/src/base/ftfstype.c",
+    "ppsspp/ext/freetype/src/base/ftgasp.c",
+    "ppsspp/ext/freetype/src/base/ftglyph.c",
+    "ppsspp/ext/freetype/src/base/ftgxval.c",
+    "ppsspp/ext/freetype/src/base/ftinit.c",
+    "ppsspp/ext/freetype/src/base/ftmm.c",
+    "ppsspp/ext/freetype/src/base/ftotval.c",
+    "ppsspp/ext/freetype/src/base/ftpatent.c",
+    "ppsspp/ext/freetype/src/base/ftpfr.c",
+    "ppsspp/ext/freetype/src/base/ftstroke.c",
+    "ppsspp/ext/freetype/src/base/ftsynth.c",
+    "ppsspp/ext/freetype/src/base/fttype1.c",
+    "ppsspp/ext/freetype/src/base/ftwinfnt.c",
+    "ppsspp/ext/freetype/src/bdf/bdf.c",
+    "ppsspp/ext/freetype/src/bzip2/ftbzip2.c",
+    "ppsspp/ext/freetype/src/cache/ftcache.c",
+    "ppsspp/ext/freetype/src/cff/cff.c",
+    "ppsspp/ext/freetype/src/cid/type1cid.c",
+    "ppsspp/ext/freetype/src/gzip/ftgzip.c",
+    "ppsspp/ext/freetype/src/lzw/ftlzw.c",
+    "ppsspp/ext/freetype/src/pcf/pcf.c",
+    "ppsspp/ext/freetype/src/pfr/pfr.c",
+    "ppsspp/ext/freetype/src/psaux/psaux.c",
+    "ppsspp/ext/freetype/src/pshinter/pshinter.c",
+    "ppsspp/ext/freetype/src/psnames/psnames.c",
+    "ppsspp/ext/freetype/src/raster/raster.c",
+    "ppsspp/ext/freetype/src/sdf/sdf.c",
+    "ppsspp/ext/freetype/src/sfnt/sfnt.c",
+    "ppsspp/ext/freetype/src/smooth/smooth.c",
+    "ppsspp/ext/freetype/src/svg/svg.c",
+    "ppsspp/ext/freetype/src/truetype/truetype.c",
+    "ppsspp/ext/freetype/src/type1/type1.c",
+    "ppsspp/ext/freetype/src/type42/type42.c",
+    "ppsspp/ext/freetype/src/winfonts/winfnt.c",
+    "ppsspp/ext/gason/gason.cpp",
+    "ppsspp/ext/glslang/OGLCompilersDLL/InitializeDll.cpp",
+    "ppsspp/ext/glslang/SPIRV/CInterface/spirv_c_interface.cpp",
+    "ppsspp/ext/glslang/glslang/CInterface/glslang_c_interface.cpp",
+    "ppsspp/ext/glslang/glslang/GenericCodeGen/CodeGen.cpp",
+    "ppsspp/ext/glslang/glslang/GenericCodeGen/Link.cpp",
+    "ppsspp/ext/glslang/glslang/HLSL/hlslAttributes.cpp",
+    "ppsspp/ext/glslang/glslang/HLSL/hlslGrammar.cpp",
+    "ppsspp/ext/glslang/glslang/HLSL/hlslOpMap.cpp",
+    "ppsspp/ext/glslang/glslang/HLSL/hlslParseHelper.cpp",
+    "ppsspp/ext/glslang/glslang/HLSL/hlslParseables.cpp",
+    "ppsspp/ext/glslang/glslang/HLSL/hlslScanContext.cpp",
+    "ppsspp/ext/glslang/glslang/HLSL/hlslTokenStream.cpp",
+    "ppsspp/ext/glslang/glslang/OSDependent/Unix/ossource.cpp",
+    "ppsspp/ext/glslang/glslang/ResourceLimits/ResourceLimits.cpp",
+    "ppsspp/ext/glslang/glslang/ResourceLimits/resource_limits_c.cpp",
+    "ppsspp/ext/glslang/hlsl/stub.cpp",
+    "ppsspp/ext/imgui/imgui.cpp",
+    "ppsspp/ext/imgui/imgui_demo.cpp",
+    "ppsspp/ext/imgui/imgui_draw.cpp",
+    "ppsspp/ext/imgui/imgui_extras.cpp",
+    "ppsspp/ext/imgui/imgui_impl_platform.cpp",
+    "ppsspp/ext/imgui/imgui_impl_thin3d.cpp",
+    "ppsspp/ext/imgui/imgui_tables.cpp",
+    "ppsspp/ext/imgui/imgui_widgets.cpp",
+    "ppsspp/ext/jpge/jpgd.cpp",
+    "ppsspp/ext/jpge/jpge.cpp",
+    "ppsspp/ext/libchdr/deps/lzma-24.05/src/Alloc.c",
+    "ppsspp/ext/libchdr/deps/lzma-24.05/src/BraIA64.c",
+    "ppsspp/ext/libchdr/deps/lzma-24.05/src/CpuArch.c",
+    "ppsspp/ext/libchdr/deps/lzma-24.05/src/LzFind.c",
+    "ppsspp/ext/libchdr/deps/lzma-24.05/src/Lzma86Dec.c",
+    "ppsspp/ext/libchdr/deps/lzma-24.05/src/LzmaEnc.c",
+    "ppsspp/ext/libchdr/deps/lzma-24.05/src/Sort.c",
+    "ppsspp/ext/libchdr/src/libchdr_bitstream.c",
+    "ppsspp/ext/libchdr/src/libchdr_cdrom.c",
+    "ppsspp/ext/libchdr/src/libchdr_chd.c",
+    "ppsspp/ext/libchdr/src/libchdr_flac.c",
+    "ppsspp/ext/libchdr/src/libchdr_huffman.c",
+    "ppsspp/ext/libkirk/AES.c",
+    "ppsspp/ext/libkirk/SHA1.c",
+    "ppsspp/ext/libkirk/amctrl.c",
+    "ppsspp/ext/libkirk/bn.c",
+    "ppsspp/ext/libkirk/ec.c",
+    "ppsspp/ext/libkirk/kirk_engine.c",
+    "ppsspp/ext/libpng17/arm/arm_init.c",
+    "ppsspp/ext/libpng17/arm/filter_neon_intrinsics.c",
+    "ppsspp/ext/libpng17/png.c",
+    "ppsspp/ext/libpng17/pngerror.c",
+    "ppsspp/ext/libpng17/pngget.c",
+    "ppsspp/ext/libpng17/pngmem.c",
+    "ppsspp/ext/libpng17/pngpread.c",
+    "ppsspp/ext/libpng17/pngread.c",
+    "ppsspp/ext/libpng17/pngrio.c",
+    "ppsspp/ext/libpng17/pngrtran.c",
+    "ppsspp/ext/libpng17/pngrutil.c",
+    "ppsspp/ext/libpng17/pngset.c",
+    "ppsspp/ext/libpng17/pngtrans.c",
+    "ppsspp/ext/libpng17/pngwio.c",
+    "ppsspp/ext/libpng17/pngwrite.c",
+    "ppsspp/ext/libpng17/pngwtran.c",
+    "ppsspp/ext/libpng17/pngwutil.c",
+    "ppsspp/ext/libzip/zip_add.c",
+    "ppsspp/ext/libzip/zip_add_dir.c",
+    "ppsspp/ext/libzip/zip_add_entry.c",
+    "ppsspp/ext/libzip/zip_algorithm_deflate.c",
+    "ppsspp/ext/libzip/zip_buffer.c",
+    "ppsspp/ext/libzip/zip_close.c",
+    "ppsspp/ext/libzip/zip_delete.c",
+    "ppsspp/ext/libzip/zip_dir_add.c",
+    "ppsspp/ext/libzip/zip_dirent.c",
+    "ppsspp/ext/libzip/zip_discard.c",
+    "ppsspp/ext/libzip/zip_entry.c",
+    "ppsspp/ext/libzip/zip_err_str.c",
+    "ppsspp/ext/libzip/zip_error.c",
+    "ppsspp/ext/libzip/zip_error_clear.c",
+    "ppsspp/ext/libzip/zip_error_get.c",
+    "ppsspp/ext/libzip/zip_error_get_sys_type.c",
+    "ppsspp/ext/libzip/zip_error_strerror.c",
+    "ppsspp/ext/libzip/zip_error_to_str.c",
+    "ppsspp/ext/libzip/zip_extra_field.c",
+    "ppsspp/ext/libzip/zip_extra_field_api.c",
+    "ppsspp/ext/libzip/zip_fclose.c",
+    "ppsspp/ext/libzip/zip_fdopen.c",
+    "ppsspp/ext/libzip/zip_file_add.c",
+    "ppsspp/ext/libzip/zip_file_error_clear.c",
+    "ppsspp/ext/libzip/zip_file_error_get.c",
+    "ppsspp/ext/libzip/zip_file_get_comment.c",
+    "ppsspp/ext/libzip/zip_file_get_external_attributes.c",
+    "ppsspp/ext/libzip/zip_file_get_offset.c",
+    "ppsspp/ext/libzip/zip_file_rename.c",
+    "ppsspp/ext/libzip/zip_file_replace.c",
+    "ppsspp/ext/libzip/zip_file_set_comment.c",
+    "ppsspp/ext/libzip/zip_file_set_encryption.c",
+    "ppsspp/ext/libzip/zip_file_set_external_attributes.c",
+    "ppsspp/ext/libzip/zip_file_set_mtime.c",
+    "ppsspp/ext/libzip/zip_file_strerror.c",
+    "ppsspp/ext/libzip/zip_fopen.c",
+    "ppsspp/ext/libzip/zip_fopen_encrypted.c",
+    "ppsspp/ext/libzip/zip_fopen_index.c",
+    "ppsspp/ext/libzip/zip_fopen_index_encrypted.c",
+    "ppsspp/ext/libzip/zip_fread.c",
+    "ppsspp/ext/libzip/zip_fseek.c",
+    "ppsspp/ext/libzip/zip_ftell.c",
+    "ppsspp/ext/libzip/zip_get_archive_comment.c",
+    "ppsspp/ext/libzip/zip_get_archive_flag.c",
+    "ppsspp/ext/libzip/zip_get_encryption_implementation.c",
+    "ppsspp/ext/libzip/zip_get_file_comment.c",
+    "ppsspp/ext/libzip/zip_get_name.c",
+    "ppsspp/ext/libzip/zip_get_num_entries.c",
+    "ppsspp/ext/libzip/zip_get_num_files.c",
+    "ppsspp/ext/libzip/zip_hash.c",
+    "ppsspp/ext/libzip/zip_io_util.c",
+    "ppsspp/ext/libzip/zip_libzip_version.c",
+    "ppsspp/ext/libzip/zip_memdup.c",
+    "ppsspp/ext/libzip/zip_mkstempm.c",
+    "ppsspp/ext/libzip/zip_name_locate.c",
+    "ppsspp/ext/libzip/zip_new.c",
+    "ppsspp/ext/libzip/zip_open.c",
+    "ppsspp/ext/libzip/zip_pkware.c",
+    "ppsspp/ext/libzip/zip_progress.c",
+    "ppsspp/ext/libzip/zip_random_unix.c",
+    "ppsspp/ext/libzip/zip_rename.c",
+    "ppsspp/ext/libzip/zip_replace.c",
+    "ppsspp/ext/libzip/zip_set_archive_comment.c",
+    "ppsspp/ext/libzip/zip_set_archive_flag.c",
+    "ppsspp/ext/libzip/zip_set_default_password.c",
+    "ppsspp/ext/libzip/zip_set_file_comment.c",
+    "ppsspp/ext/libzip/zip_set_file_compression.c",
+    "ppsspp/ext/libzip/zip_set_name.c",
+    "ppsspp/ext/libzip/zip_source_accept_empty.c",
+    "ppsspp/ext/libzip/zip_source_begin_write.c",
+    "ppsspp/ext/libzip/zip_source_begin_write_cloning.c",
+    "ppsspp/ext/libzip/zip_source_buffer.c",
+    "ppsspp/ext/libzip/zip_source_call.c",
+    "ppsspp/ext/libzip/zip_source_close.c",
+    "ppsspp/ext/libzip/zip_source_commit_write.c",
+    "ppsspp/ext/libzip/zip_source_compress.c",
+    "ppsspp/ext/libzip/zip_source_crc.c",
+    "ppsspp/ext/libzip/zip_source_error.c",
+    "ppsspp/ext/libzip/zip_source_file_common.c",
+    "ppsspp/ext/libzip/zip_source_file_stdio.c",
+    "ppsspp/ext/libzip/zip_source_file_stdio_named.c",
+    "ppsspp/ext/libzip/zip_source_free.c",
+    "ppsspp/ext/libzip/zip_source_function.c",
+    "ppsspp/ext/libzip/zip_source_get_file_attributes.c",
+    "ppsspp/ext/libzip/zip_source_is_deleted.c",
+    "ppsspp/ext/libzip/zip_source_layered.c",
+    "ppsspp/ext/libzip/zip_source_open.c",
+    "ppsspp/ext/libzip/zip_source_pkware_decode.c",
+    "ppsspp/ext/libzip/zip_source_pkware_encode.c",
+    "ppsspp/ext/libzip/zip_source_read.c",
+    "ppsspp/ext/libzip/zip_source_remove.c",
+    "ppsspp/ext/libzip/zip_source_rollback_write.c",
+    "ppsspp/ext/libzip/zip_source_seek.c",
+    "ppsspp/ext/libzip/zip_source_seek_write.c",
+    "ppsspp/ext/libzip/zip_source_stat.c",
+    "ppsspp/ext/libzip/zip_source_supports.c",
+    "ppsspp/ext/libzip/zip_source_tell.c",
+    "ppsspp/ext/libzip/zip_source_tell_write.c",
+    "ppsspp/ext/libzip/zip_source_window.c",
+    "ppsspp/ext/libzip/zip_source_write.c",
+    "ppsspp/ext/libzip/zip_source_zip.c",
+    "ppsspp/ext/libzip/zip_source_zip_new.c",
+    "ppsspp/ext/libzip/zip_stat.c",
+    "ppsspp/ext/libzip/zip_stat_index.c",
+    "ppsspp/ext/libzip/zip_stat_init.c",
+    "ppsspp/ext/libzip/zip_strerror.c",
+    "ppsspp/ext/libzip/zip_string.c",
+    "ppsspp/ext/libzip/zip_unchange.c",
+    "ppsspp/ext/libzip/zip_unchange_all.c",
+    "ppsspp/ext/libzip/zip_unchange_archive.c",
+    "ppsspp/ext/libzip/zip_unchange_data.c",
+    "ppsspp/ext/libzip/zip_utf-8.c",
+    "ppsspp/ext/loongarch-disasm.cpp",
+    "ppsspp/ext/lua/lapi.c",
+    "ppsspp/ext/lua/lauxlib.c",
+    "ppsspp/ext/lua/lbaselib.c",
+    "ppsspp/ext/lua/lcode.c",
+    "ppsspp/ext/lua/lcorolib.c",
+    "ppsspp/ext/lua/lctype.c",
+    "ppsspp/ext/lua/ldblib.c",
+    "ppsspp/ext/lua/ldebug.c",
+    "ppsspp/ext/lua/ldo.c",
+    "ppsspp/ext/lua/ldump.c",
+    "ppsspp/ext/lua/lfunc.c",
+    "ppsspp/ext/lua/lgc.c",
+    "ppsspp/ext/lua/linit.c",
+    "ppsspp/ext/lua/liolib.c",
+    "ppsspp/ext/lua/llex.c",
+    "ppsspp/ext/lua/lmathlib.c",
+    "ppsspp/ext/lua/lmem.c",
+    "ppsspp/ext/lua/loadlib.c",
+    "ppsspp/ext/lua/lobject.c",
+    "ppsspp/ext/lua/lopcodes.c",
+    "ppsspp/ext/lua/loslib.c",
+    "ppsspp/ext/lua/lparser.c",
+    "ppsspp/ext/lua/lstate.c",
+    "ppsspp/ext/lua/lstring.c",
+    "ppsspp/ext/lua/lstrlib.c",
+    "ppsspp/ext/lua/ltable.c",
+    "ppsspp/ext/lua/ltablib.c",
+    "ppsspp/ext/lua/ltm.c",
+    "ppsspp/ext/lua/lundump.c",
+    "ppsspp/ext/lua/lutf8lib.c",
+    "ppsspp/ext/lua/lvm.c",
+    "ppsspp/ext/lua/lzio.c",
+    "ppsspp/ext/lzma-sdk/7zArcIn.c",
+    "ppsspp/ext/lzma-sdk/7zBuf.c",
+    "ppsspp/ext/lzma-sdk/7zCrc.c",
+    "ppsspp/ext/lzma-sdk/7zCrcOpt.c",
+    "ppsspp/ext/lzma-sdk/7zDec.c",
+    "ppsspp/ext/lzma-sdk/7zFile.c",
+    "ppsspp/ext/lzma-sdk/7zStream.c",
+    "ppsspp/ext/lzma-sdk/Bcj2.c",
+    "ppsspp/ext/lzma-sdk/Bra.c",
+    "ppsspp/ext/lzma-sdk/Bra86.c",
+    "ppsspp/ext/lzma-sdk/Delta.c",
+    "ppsspp/ext/lzma-sdk/Lzma2Dec.c",
+    "ppsspp/ext/lzma-sdk/LzmaDec.c",
+    "ppsspp/ext/minimp3/minimp3.cpp",
+    "ppsspp/ext/miniupnp/miniupnpc/src/addr_is_reserved.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/connecthostport.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/igd_desc_parse.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/minisoap.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/minissdpc.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/miniupnpc.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/miniwget.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/minixml.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/portlistingparse.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/receivedata.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/upnpcommands.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/upnpdev.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/upnperrors.c",
+    "ppsspp/ext/miniupnp/miniupnpc/src/upnpreplyparse.c",
+    "ppsspp/ext/pugixml/pugixml.cpp",
+    "ppsspp/ext/riscv-disas.cpp",
+    "ppsspp/ext/sfmt19937/SFMT.c",
+    "ppsspp/ext/snappy/snappy-c.cpp",
+    "ppsspp/ext/snappy/snappy-sinksource.cpp",
+    "ppsspp/ext/snappy/snappy-stubs-internal.cpp",
+    "ppsspp/ext/snappy/snappy.cpp",
+    "ppsspp/ext/udis86/decode.c",
+    "ppsspp/ext/udis86/itab.c",
+    "ppsspp/ext/udis86/syn-att.c",
+    "ppsspp/ext/udis86/syn-intel.c",
+    "ppsspp/ext/udis86/syn.c",
+    "ppsspp/ext/udis86/udis86.c",
+    "ppsspp/ext/vma/vk_mem_alloc.cpp",
+    "ppsspp/ext/xbrz/xbrz.cpp",
+    "ppsspp/ext/xxhash.c",
+    "ppsspp/ext/zstd/lib/common/debug.c",
+    "ppsspp/ext/zstd/lib/common/entropy_common.c",
+    "ppsspp/ext/zstd/lib/common/error_private.c",
+    "ppsspp/ext/zstd/lib/common/fse_decompress.c",
+    "ppsspp/ext/zstd/lib/common/pool.c",
+    "ppsspp/ext/zstd/lib/common/threading.c",
+    "ppsspp/ext/zstd/lib/common/xxhash.c",
+    "ppsspp/ext/zstd/lib/common/zstd_common.c",
+    "ppsspp/ext/zstd/lib/compress/fse_compress.c",
+    "ppsspp/ext/zstd/lib/compress/hist.c",
+    "ppsspp/ext/zstd/lib/compress/huf_compress.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_compress.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_compress_literals.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_compress_sequences.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_compress_superblock.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_double_fast.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_fast.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_lazy.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_ldm.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_opt.c",
+    "ppsspp/ext/zstd/lib/compress/zstd_preSplit.c",
+    "ppsspp/ext/zstd/lib/compress/zstdmt_compress.c",
+    "ppsspp/ext/zstd/lib/decompress/huf_decompress.c",
+    "ppsspp/ext/zstd/lib/decompress/zstd_ddict.c",
+    "ppsspp/ext/zstd/lib/decompress/zstd_decompress.c",
+    "ppsspp/ext/zstd/lib/decompress/zstd_decompress_block.c",
+    "ppsspp/ext/zstd/lib/dictBuilder/cover.c",
+    "ppsspp/ext/zstd/lib/dictBuilder/divsufsort.c",
+    "ppsspp/ext/zstd/lib/dictBuilder/fastcover.c",
+    "ppsspp/ext/zstd/lib/dictBuilder/zdict.c",
+    "ppsspp/ios/SmartKeyboardMap.cpp",
+    "provenance/Thunk.cpp",
+    "provenance/compat/gles/gl_stubs.c",
+    "provenance/git-version.cpp",
+    "provenance/overrides/glslang/GlslangToSpvPPSSPP.cpp",
+    "provenance/overrides/glslang/InReadableOrderPPSSPP.cpp",
+    "provenance/overrides/glslang/LoggerPPSSPP.cpp",
+    "provenance/overrides/glslang/MachineIndependent/Constant.cpp",
+    "provenance/overrides/glslang/MachineIndependent/InfoSink.cpp",
+    "provenance/overrides/glslang/MachineIndependent/Initialize.cpp",
+    "provenance/overrides/glslang/MachineIndependent/IntermTraverse.cpp",
+    "provenance/overrides/glslang/MachineIndependent/Intermediate.cpp",
+    "provenance/overrides/glslang/MachineIndependent/ParseContextBase.cpp",
+    "provenance/overrides/glslang/MachineIndependent/ParseHelper.cpp",
+    "provenance/overrides/glslang/MachineIndependent/PoolAlloc.cpp",
+    "provenance/overrides/glslang/MachineIndependent/RemoveTree.cpp",
+    "provenance/overrides/glslang/MachineIndependent/Scan.cpp",
+    "provenance/overrides/glslang/MachineIndependent/ShaderLang.cpp",
+    "provenance/overrides/glslang/MachineIndependent/SpirvIntrinsics.cpp",
+    "provenance/overrides/glslang/MachineIndependent/SymbolTable.cpp",
+    "provenance/overrides/glslang/MachineIndependent/Versions.cpp",
+    "provenance/overrides/glslang/MachineIndependent/attribute.cpp",
+    "provenance/overrides/glslang/MachineIndependent/glslang_tab.cpp",
+    "provenance/overrides/glslang/MachineIndependent/intermOut.cpp",
+    "provenance/overrides/glslang/MachineIndependent/iomapper.cpp",
+    "provenance/overrides/glslang/MachineIndependent/limits.cpp",
+    "provenance/overrides/glslang/MachineIndependent/linkValidate.cpp",
+    "provenance/overrides/glslang/MachineIndependent/parseConst.cpp",
+    "provenance/overrides/glslang/MachineIndependent/preprocessor/Pp.cpp",
+    "provenance/overrides/glslang/MachineIndependent/preprocessor/PpAtom.cpp",
+    "provenance/overrides/glslang/MachineIndependent/preprocessor/PpContext.cpp",
+    "provenance/overrides/glslang/MachineIndependent/preprocessor/PpScanner.cpp",
+    "provenance/overrides/glslang/MachineIndependent/preprocessor/PpTokens.cpp",
+    "provenance/overrides/glslang/MachineIndependent/propagateNoContraction.cpp",
+    "provenance/overrides/glslang/MachineIndependent/reflection.cpp",
+    "provenance/overrides/glslang/SPVRemapperPPSSPP.cpp",
+    "provenance/overrides/glslang/SpvBuilderPPSSPP.cpp",
+    "provenance/overrides/glslang/SpvPostProcessPPSSPP.cpp",
+    "provenance/overrides/glslang/SpvToolsPPSSPP.cpp",
+    "provenance/overrides/glslang/disassemblePPSSPP.cpp",
+    "provenance/overrides/glslang/docPPSSPP.cpp"
+  ],
+  "source_flags": {
+    "ppsspp/Common/": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/Core/": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/GPU/": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/UI/": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/ext/disarm.cpp": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/ext/loongarch-disasm.cpp": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/ext/riscv-disas.cpp": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/ext/xxhash.c": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/SPIRV-Cross/": [
+      "-DSPIRV_CROSS_EXCEPTIONS_TO_ASSERTIONS",
+      "-D__STDC_LIMIT_MACROS",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/aemu_postoffice/": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/ext/armips/": [
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/at3_standalone/": [
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/basis_universal/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/cityhash/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/cityhash",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/cpu_features/": [
+      "-DHAVE_DLFCN_H",
+      "-DHAVE_SYSCTLBYNAME",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/cpu_features/include/internal",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/freetype/": [
+      "-DHAVE_UNISTD_H=1",
+      "-DHAVE_FCNTL_H=1",
+      "-DFT2_BUILD_LIBRARY",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/freetype/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/gason/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/glslang/OGLCompilersDLL/": [
+      "-DENABLE_HLSL",
+      "-DENABLE_OPT=0",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/glslang/SPIRV/": [
+      "-DENABLE_HLSL",
+      "-DENABLE_OPT=0",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/glslang/glslang/CInterface/": [
+      "-DENABLE_HLSL",
+      "-DENABLE_OPT=0",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/glslang/glslang/GenericCodeGen/": [
+      "-DENABLE_HLSL",
+      "-DENABLE_OPT=0",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/glslang/glslang/HLSL/": [
+      "-DENABLE_HLSL",
+      "-DENABLE_OPT=0",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/glslang/glslang/OSDependent/": [
+      "-DENABLE_HLSL",
+      "-DENABLE_OPT=0",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/glslang/glslang/ResourceLimits/": [
+      "-DENABLE_HLSL",
+      "-DENABLE_OPT=0",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/glslang/hlsl/": [
+      "-DENABLE_HLSL",
+      "-DENABLE_OPT=0",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/imgui/": [
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/jpge/": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "ppsspp/ext/libchdr/": [
+      "-DZ7_ST",
+      "-D__SWITCH__",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/libchdr/deps/lzma-24.05/include",
+      "-Ippsspp/ext/libchdr/include",
+      "-Ippsspp/ext/zlib",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/libkirk/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/libkirk",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/libpng17/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/libzip/": [
+      "-DHAVE_STDBOOL_H",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/lua/": [
+      "-DLUA_USE_IOS",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/lua",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/lzma-sdk/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/minimp3/": [
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/miniupnp/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/pugixml/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/sfmt19937/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSFMT_MEXP=19937",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/sfmt19937",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/snappy/": [
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/udis86/": [
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/vma/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/xbrz/": [
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DSHARED_ZLIB",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/xbrz",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ext/zstd/": [
+      "-DSHARED_ZLIB",
+      "-DZSTD_DISABLE_ASM",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ],
+    "ppsspp/ios/": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "provenance/Thunk.cpp": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "provenance/git-version.cpp": [
+      "-DHTTPS_NOT_AVAILABLE",
+      "-DPPSSPP_EXTERNAL_RCHEEVOS",
+      "-DRC_CLIENT_SUPPORTS_HASH",
+      "-DGLES_SILENCE_DEPRECATION",
+      "-DMINIUPNPC_SET_SOCKET_TIMEOUT",
+      "-DMINIUPNP_STATICLIB",
+      "-DRC_DISABLE_LUA",
+      "-DSHARED_ZLIB",
+      "-DSTACK_LINE_READER_BUFFER_SIZE=1024",
+      "-DUSE_FFMPEG=1",
+      "-DWITH_UPNP",
+      "-D_BSD_SOURCE",
+      "-D_DARWIN_C_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-D_POSIX_C_SOURCE=200112L",
+      "-Ippsspp/ext/rcheevos/include",
+      "-Ippsspp/ffmpeg/ios/universal/include",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glew",
+      "-Ippsspp",
+      "-Ippsspp/ext/OpenXR-SDK/include",
+      "-Ippsspp/ext",
+      "-Ippsspp/Common",
+      "-Ippsspp/ext/libzip",
+      "-Ippsspp/ext/lzma-sdk",
+      "-Ippsspp/ext/libpng17",
+      "-Ippsspp/ext/zstd/lib",
+      "-Ippsspp/ext/libchdr/include",
+      "-Iprovenance/config",
+      "-Ippsspp/ext/miniupnp/miniupnpc/src",
+      "-Ippsspp/ext/miniupnp/miniupnpc/include",
+      "-Ippsspp/ext/snappy",
+      "-Ippsspp/ext/cpu_features/include",
+      "-Ippsspp/ext/rcheevos/src/rapi",
+      "-Ippsspp/ext/lua",
+      "-Iprovenance/config/include",
+      "-Ippsspp/ext/SPIRV-Cross",
+      "-Ippsspp/ext/armips",
+      "-Ippsspp/ext/armips/ext/tinyformat",
+      "-Ippsspp/ext/armips/ext/filesystem/include",
+      "-Ippsspp/ext/vulkan"
+    ],
+    "provenance/overrides/": [
+      "-DENABLE_HLSL",
+      "-DGLSLANG_OSINCLUDE_UNIX",
+      "-DENABLE_OPT=0",
+      "-Iprovenance/overrides/glslang/MachineIndependent",
+      "-Iprovenance/overrides/glslang",
+      "-Iprovenance/overrides",
+      "-Ippsspp/ext/glslang/SPIRV",
+      "-Ippsspp/ext/glslang",
+      "-Ippsspp/ext/glslang/glslang",
+      "-Ippsspp/ext/glslang/glslang/MachineIndependent",
+      "-Iprovenance/config/include",
+      "-Ippsspp",
+      "-Ippsspp/ext/vulkan",
+      "-Ippsspp/ffmpeg/ios/universal/include"
+    ]
+  },
+  "headers": {
+    "ppsspp/Common/CPUDetect.h": "ppsspp/Common/CPUDetect.h",
+    "ppsspp/Common/Common.h": "ppsspp/Common/Common.h",
+    "ppsspp/Common/CommonFuncs.h": "ppsspp/Common/CommonFuncs.h",
+    "ppsspp/Common/CommonTypes.h": "ppsspp/Common/CommonTypes.h",
+    "ppsspp/Common/CommonWindows.h": "ppsspp/Common/CommonWindows.h",
+    "ppsspp/Common/Data/Collections/FastVec.h": "ppsspp/Common/Data/Collections/FastVec.h",
+    "ppsspp/Common/Data/Collections/Hashmaps.h": "ppsspp/Common/Data/Collections/Hashmaps.h",
+    "ppsspp/Common/Data/Collections/LinkedList.h": "ppsspp/Common/Data/Collections/LinkedList.h",
+    "ppsspp/Common/Data/Collections/Slice.h": "ppsspp/Common/Data/Collections/Slice.h",
+    "ppsspp/Common/Data/Collections/TinySet.h": "ppsspp/Common/Data/Collections/TinySet.h",
+    "ppsspp/Common/Data/Color/RGBAUtil.h": "ppsspp/Common/Data/Color/RGBAUtil.h",
+    "ppsspp/Common/Data/Convert/SmallDataConvert.h": "ppsspp/Common/Data/Convert/SmallDataConvert.h",
+    "ppsspp/Common/Data/Hash/Hash.h": "ppsspp/Common/Data/Hash/Hash.h",
+    "ppsspp/Common/Data/Text/I18n.h": "ppsspp/Common/Data/Text/I18n.h",
+    "ppsspp/Common/Data/Text/Parsers.h": "ppsspp/Common/Data/Text/Parsers.h",
+    "ppsspp/Common/Data/Text/WrapText.h": "ppsspp/Common/Data/Text/WrapText.h",
+    "ppsspp/Common/File/DirListing.h": "ppsspp/Common/File/DirListing.h",
+    "ppsspp/Common/File/FileUtil.h": "ppsspp/Common/File/FileUtil.h",
+    "ppsspp/Common/File/Path.h": "ppsspp/Common/File/Path.h",
+    "ppsspp/Common/File/VFS/VFS.h": "ppsspp/Common/File/VFS/VFS.h",
+    "ppsspp/Common/File/VFS/ZipFileReader.h": "ppsspp/Common/File/VFS/ZipFileReader.h",
+    "ppsspp/Common/GPU/DataFormat.h": "ppsspp/Common/GPU/DataFormat.h",
+    "ppsspp/Common/GPU/GPUBackendCommon.h": "ppsspp/Common/GPU/GPUBackendCommon.h",
+    "ppsspp/Common/GPU/MiscTypes.h": "ppsspp/Common/GPU/MiscTypes.h",
+    "ppsspp/Common/GPU/OpenGL/GLCommon.h": "ppsspp/Common/GPU/OpenGL/GLCommon.h",
+    "ppsspp/Common/GPU/OpenGL/GLFeatures.h": "ppsspp/Common/GPU/OpenGL/GLFeatures.h",
+    "ppsspp/Common/GPU/OpenGL/GLFrameData.h": "ppsspp/Common/GPU/OpenGL/GLFrameData.h",
+    "ppsspp/Common/GPU/OpenGL/GLMemory.h": "ppsspp/Common/GPU/OpenGL/GLMemory.h",
+    "ppsspp/Common/GPU/OpenGL/GLProfiler.h": "ppsspp/Common/GPU/OpenGL/GLProfiler.h",
+    "ppsspp/Common/GPU/OpenGL/GLQueueRunner.h": "ppsspp/Common/GPU/OpenGL/GLQueueRunner.h",
+    "ppsspp/Common/GPU/OpenGL/GLRenderManager.h": "ppsspp/Common/GPU/OpenGL/GLRenderManager.h",
+    "ppsspp/Common/GPU/OpenGL/gl3stub.h": "ppsspp/Common/GPU/OpenGL/gl3stub.h",
+    "ppsspp/Common/GPU/Shader.h": "ppsspp/Common/GPU/Shader.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanAlloc.h": "ppsspp/Common/GPU/Vulkan/VulkanAlloc.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanBarrier.h": "ppsspp/Common/GPU/Vulkan/VulkanBarrier.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanContext.h": "ppsspp/Common/GPU/Vulkan/VulkanContext.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanDebug.h": "ppsspp/Common/GPU/Vulkan/VulkanDebug.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanDescSet.h": "ppsspp/Common/GPU/Vulkan/VulkanDescSet.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanFrameData.h": "ppsspp/Common/GPU/Vulkan/VulkanFrameData.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanFramebuffer.h": "ppsspp/Common/GPU/Vulkan/VulkanFramebuffer.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanLoader.h": "ppsspp/Common/GPU/Vulkan/VulkanLoader.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanProfiler.h": "ppsspp/Common/GPU/Vulkan/VulkanProfiler.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanQueueRunner.h": "ppsspp/Common/GPU/Vulkan/VulkanQueueRunner.h",
+    "ppsspp/Common/GPU/Vulkan/VulkanRenderManager.h": "ppsspp/Common/GPU/Vulkan/VulkanRenderManager.h",
+    "ppsspp/Common/GPU/thin3d.h": "ppsspp/Common/GPU/thin3d.h",
+    "ppsspp/Common/GPU/thin3d_create.h": "ppsspp/Common/GPU/thin3d_create.h",
+    "ppsspp/Common/GraphicsContext.h": "ppsspp/Common/GraphicsContext.h",
+    "ppsspp/Common/Input/InputState.h": "ppsspp/Common/Input/InputState.h",
+    "ppsspp/Common/Input/KeyCodes.h": "ppsspp/Common/Input/KeyCodes.h",
+    "ppsspp/Common/Log.h": "ppsspp/Common/Log.h",
+    "ppsspp/Common/Log/ConsoleListener.h": "ppsspp/Common/Log/ConsoleListener.h",
+    "ppsspp/Common/Log/LogManager.h": "ppsspp/Common/Log/LogManager.h",
+    "ppsspp/Common/Math/SIMDHeaders.h": "ppsspp/Common/Math/SIMDHeaders.h",
+    "ppsspp/Common/Math/Statistics.h": "ppsspp/Common/Math/Statistics.h",
+    "ppsspp/Common/Math/expression_parser.h": "ppsspp/Common/Math/expression_parser.h",
+    "ppsspp/Common/Math/geom2d.h": "ppsspp/Common/Math/geom2d.h",
+    "ppsspp/Common/Math/lin/matrix4x4.h": "ppsspp/Common/Math/lin/matrix4x4.h",
+    "ppsspp/Common/Math/lin/vec3.h": "ppsspp/Common/Math/lin/vec3.h",
+    "ppsspp/Common/Math/math_util.h": "ppsspp/Common/Math/math_util.h",
+    "ppsspp/Common/MemArena.h": "ppsspp/Common/MemArena.h",
+    "ppsspp/Common/MemoryUtil.h": "ppsspp/Common/MemoryUtil.h",
+    "ppsspp/Common/Net/Resolve.h": "ppsspp/Common/Net/Resolve.h",
+    "ppsspp/Common/Net/SocketCompat.h": "ppsspp/Common/Net/SocketCompat.h",
+    "ppsspp/Common/Profiler/Profiler.h": "ppsspp/Common/Profiler/Profiler.h",
+    "ppsspp/Common/Render/DrawBuffer.h": "ppsspp/Common/Render/DrawBuffer.h",
+    "ppsspp/Common/Render/Text/Font.h": "ppsspp/Common/Render/Text/Font.h",
+    "ppsspp/Common/Render/Text/draw_text.h": "ppsspp/Common/Render/Text/draw_text.h",
+    "ppsspp/Common/Render/Text/draw_text_cocoa.h": "ppsspp/Common/Render/Text/draw_text_cocoa.h",
+    "ppsspp/Common/Render/TextureAtlas.h": "ppsspp/Common/Render/TextureAtlas.h",
+    "ppsspp/Common/Serialize/Serializer.h": "ppsspp/Common/Serialize/Serializer.h",
+    "ppsspp/Common/StringUtils.h": "ppsspp/Common/StringUtils.h",
+    "ppsspp/Common/Swap.h": "ppsspp/Common/Swap.h",
+    "ppsspp/Common/System/Display.h": "ppsspp/Common/System/Display.h",
+    "ppsspp/Common/System/NativeApp.h": "ppsspp/Common/System/NativeApp.h",
+    "ppsspp/Common/System/OSD.h": "ppsspp/Common/System/OSD.h",
+    "ppsspp/Common/System/Request.h": "ppsspp/Common/System/Request.h",
+    "ppsspp/Common/System/System.h": "ppsspp/Common/System/System.h",
+    "ppsspp/Common/Thread/Channel.h": "ppsspp/Common/Thread/Channel.h",
+    "ppsspp/Common/Thread/Promise.h": "ppsspp/Common/Thread/Promise.h",
+    "ppsspp/Common/Thread/ThreadManager.h": "ppsspp/Common/Thread/ThreadManager.h",
+    "ppsspp/Common/Thread/ThreadUtil.h": "ppsspp/Common/Thread/ThreadUtil.h",
+    "ppsspp/Common/TimeUtil.h": "ppsspp/Common/TimeUtil.h",
+    "ppsspp/Common/UI/Screen.h": "ppsspp/Common/UI/Screen.h",
+    "ppsspp/Common/VR/PPSSPPVR.h": "ppsspp/Common/VR/PPSSPPVR.h",
+    "ppsspp/Core/Compatibility.h": "ppsspp/Core/Compatibility.h",
+    "ppsspp/Core/Config.h": "ppsspp/Core/Config.h",
+    "ppsspp/Core/ConfigSettings.h": "ppsspp/Core/ConfigSettings.h",
+    "ppsspp/Core/ConfigValues.h": "ppsspp/Core/ConfigValues.h",
+    "ppsspp/Core/Core.h": "ppsspp/Core/Core.h",
+    "ppsspp/Core/CoreParameter.h": "ppsspp/Core/CoreParameter.h",
+    "ppsspp/Core/CoreTiming.h": "ppsspp/Core/CoreTiming.h",
+    "ppsspp/Core/CwCheat.h": "ppsspp/Core/CwCheat.h",
+    "ppsspp/Core/Debugger/DebugInterface.h": "ppsspp/Core/Debugger/DebugInterface.h",
+    "ppsspp/Core/ELF/ParamSFO.h": "ppsspp/Core/ELF/ParamSFO.h",
+    "ppsspp/Core/HLE/KernelThreadDebugInterface.h": "ppsspp/Core/HLE/KernelThreadDebugInterface.h",
+    "ppsspp/Core/HLE/NetInetConstants.h": "ppsspp/Core/HLE/NetInetConstants.h",
+    "ppsspp/Core/HLE/PSPThreadContext.h": "ppsspp/Core/HLE/PSPThreadContext.h",
+    "ppsspp/Core/HLE/proAdhoc.h": "ppsspp/Core/HLE/proAdhoc.h",
+    "ppsspp/Core/HLE/sceCtrl.h": "ppsspp/Core/HLE/sceCtrl.h",
+    "ppsspp/Core/HLE/sceKernel.h": "ppsspp/Core/HLE/sceKernel.h",
+    "ppsspp/Core/HLE/sceKernelMutex.h": "ppsspp/Core/HLE/sceKernelMutex.h",
+    "ppsspp/Core/HLE/sceKernelThread.h": "ppsspp/Core/HLE/sceKernelThread.h",
+    "ppsspp/Core/HLE/sceNet.h": "ppsspp/Core/HLE/sceNet.h",
+    "ppsspp/Core/HLE/sceNetAdhoc.h": "ppsspp/Core/HLE/sceNetAdhoc.h",
+    "ppsspp/Core/HLE/sceUtility.h": "ppsspp/Core/HLE/sceUtility.h",
+    "ppsspp/Core/HW/Display.h": "ppsspp/Core/HW/Display.h",
+    "ppsspp/Core/HW/MemoryStick.h": "ppsspp/Core/HW/MemoryStick.h",
+    "ppsspp/Core/Loaders.h": "ppsspp/Core/Loaders.h",
+    "ppsspp/Core/MIPS/MIPS.h": "ppsspp/Core/MIPS/MIPS.h",
+    "ppsspp/Core/MIPS/MIPSDebugInterface.h": "ppsspp/Core/MIPS/MIPSDebugInterface.h",
+    "ppsspp/Core/MIPS/MIPSTables.h": "ppsspp/Core/MIPS/MIPSTables.h",
+    "ppsspp/Core/MemMap.h": "ppsspp/Core/MemMap.h",
+    "ppsspp/Core/Opcode.h": "ppsspp/Core/Opcode.h",
+    "ppsspp/Core/RetroAchievements.h": "ppsspp/Core/RetroAchievements.h",
+    "ppsspp/Core/SaveState.h": "ppsspp/Core/SaveState.h",
+    "ppsspp/Core/System.h": "ppsspp/Core/System.h",
+    "ppsspp/Core/Util/DarwinFileSystemServices.h": "ppsspp/Core/Util/DarwinFileSystemServices.h",
+    "ppsspp/Core/Util/PathUtil.h": "ppsspp/Core/Util/PathUtil.h",
+    "ppsspp/GPU/Common/GPUDebugInterface.h": "ppsspp/GPU/Common/GPUDebugInterface.h",
+    "ppsspp/GPU/Common/ShaderCommon.h": "ppsspp/GPU/Common/ShaderCommon.h",
+    "ppsspp/GPU/Debugger/Breakpoints.h": "ppsspp/GPU/Debugger/Breakpoints.h",
+    "ppsspp/GPU/Debugger/Debugger.h": "ppsspp/GPU/Debugger/Debugger.h",
+    "ppsspp/GPU/Debugger/Record.h": "ppsspp/GPU/Debugger/Record.h",
+    "ppsspp/GPU/Debugger/RecordFormat.h": "ppsspp/GPU/Debugger/RecordFormat.h",
+    "ppsspp/GPU/GPU.h": "ppsspp/GPU/GPU.h",
+    "ppsspp/GPU/GPUCommon.h": "ppsspp/GPU/GPUCommon.h",
+    "ppsspp/GPU/GPUDefinitions.h": "ppsspp/GPU/GPUDefinitions.h",
+    "ppsspp/GPU/GPUState.h": "ppsspp/GPU/GPUState.h",
+    "ppsspp/GPU/ge_constants.h": "ppsspp/GPU/ge_constants.h",
+    "ppsspp/UI/Background.h": "ppsspp/UI/Background.h",
+    "ppsspp/ext/glew/GL/glew.h": "ppsspp/ext/glew/GL/glew.h",
+    "ppsspp/ext/libzip/zip.h": "ppsspp/ext/libzip/zip.h",
+    "ppsspp/ext/libzip/zipconf.h": "ppsspp/ext/libzip/zipconf.h",
+    "ppsspp/ext/vma/vk_mem_alloc.h": "ppsspp/ext/vma/vk_mem_alloc.h",
+    "ppsspp/ext/vulkan/vk_platform.h": "ppsspp/ext/vulkan/vk_platform.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_av1std.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_av1std.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_av1std_decode.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_av1std_decode.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_av1std_encode.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_av1std_encode.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h264std.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h264std.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h264std_decode.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h264std_decode.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h264std_encode.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h264std_encode.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h265std.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h265std.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h265std_decode.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h265std_decode.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h265std_encode.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_h265std_encode.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_vp9std.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_vp9std.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_vp9std_decode.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codec_vp9std_decode.h",
+    "ppsspp/ext/vulkan/vk_video/vulkan_video_codecs_common.h": "ppsspp/ext/vulkan/vk_video/vulkan_video_codecs_common.h",
+    "ppsspp/ext/vulkan/vulkan.h": "ppsspp/ext/vulkan/vulkan.h",
+    "ppsspp/ext/vulkan/vulkan_android.h": "ppsspp/ext/vulkan/vulkan_android.h",
+    "ppsspp/ext/vulkan/vulkan_beta.h": "ppsspp/ext/vulkan/vulkan_beta.h",
+    "ppsspp/ext/vulkan/vulkan_core.h": "ppsspp/ext/vulkan/vulkan_core.h",
+    "ppsspp/ext/vulkan/vulkan_directfb.h": "ppsspp/ext/vulkan/vulkan_directfb.h",
+    "ppsspp/ext/vulkan/vulkan_fuchsia.h": "ppsspp/ext/vulkan/vulkan_fuchsia.h",
+    "ppsspp/ext/vulkan/vulkan_ggp.h": "ppsspp/ext/vulkan/vulkan_ggp.h",
+    "ppsspp/ext/vulkan/vulkan_ios.h": "ppsspp/ext/vulkan/vulkan_ios.h",
+    "ppsspp/ext/vulkan/vulkan_macos.h": "ppsspp/ext/vulkan/vulkan_macos.h",
+    "ppsspp/ext/vulkan/vulkan_metal.h": "ppsspp/ext/vulkan/vulkan_metal.h",
+    "ppsspp/ext/vulkan/vulkan_ohos.h": "ppsspp/ext/vulkan/vulkan_ohos.h",
+    "ppsspp/ext/vulkan/vulkan_screen.h": "ppsspp/ext/vulkan/vulkan_screen.h",
+    "ppsspp/ext/vulkan/vulkan_vi.h": "ppsspp/ext/vulkan/vulkan_vi.h",
+    "ppsspp/ext/vulkan/vulkan_wayland.h": "ppsspp/ext/vulkan/vulkan_wayland.h",
+    "ppsspp/ext/vulkan/vulkan_win32.h": "ppsspp/ext/vulkan/vulkan_win32.h",
+    "ppsspp/ext/vulkan/vulkan_xcb.h": "ppsspp/ext/vulkan/vulkan_xcb.h",
+    "ppsspp/ext/vulkan/vulkan_xlib.h": "ppsspp/ext/vulkan/vulkan_xlib.h",
+    "ppsspp/ext/vulkan/vulkan_xlib_xrandr.h": "ppsspp/ext/vulkan/vulkan_xlib_xrandr.h",
+    "ppsspp/ext/xxhash.h": "ppsspp/ext/xxhash.h",
+    "ppsspp/libretro/LibretroFileStreamTransforms.h": "ppsspp/libretro/LibretroFileStreamTransforms.h",
+    "ppsspp/ppsspp_config.h": "ppsspp/ppsspp_config.h"
+  },
+  "header_rewrites": {
+    "ppsspp/Common/CPUDetect.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../ppsspp_config.h\""
+      ]
+    ],
+    "ppsspp/Common/CommonFuncs.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../ppsspp_config.h\""
+      ]
+    ],
+    "ppsspp/Common/Data/Collections/FastVec.h": [
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../../Log.h\""
+      ]
+    ],
+    "ppsspp/Common/Data/Collections/Hashmaps.h": [
+      [
+        "#include \"ext/xxhash.h\"",
+        "#include \"../../../ext/xxhash.h\""
+      ],
+      [
+        "#include \"Common/CommonFuncs.h\"",
+        "#include \"../../CommonFuncs.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../../Log.h\""
+      ]
+    ],
+    "ppsspp/Common/Data/Collections/TinySet.h": [
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../../Log.h\""
+      ]
+    ],
+    "ppsspp/Common/Data/Convert/SmallDataConvert.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../../Common.h\""
+      ],
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/Math/SIMDHeaders.h\"",
+        "#include \"../../Math/SIMDHeaders.h\""
+      ]
+    ],
+    "ppsspp/Common/Data/Text/I18n.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../../Common.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../../File/Path.h\""
+      ]
+    ],
+    "ppsspp/Common/File/DirListing.h": [
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"Path.h\""
+      ]
+    ],
+    "ppsspp/Common/File/FileUtil.h": [
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"Path.h\""
+      ]
+    ],
+    "ppsspp/Common/File/Path.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"libretro/LibretroFileStreamTransforms.h\"",
+        "#include \"../../libretro/LibretroFileStreamTransforms.h\""
+      ]
+    ],
+    "ppsspp/Common/File/VFS/VFS.h": [
+      [
+        "#include \"Common/File/DirListing.h\"",
+        "#include \"../DirListing.h\""
+      ]
+    ],
+    "ppsspp/Common/File/VFS/ZipFileReader.h": [
+      [
+        "#include <zip.h>",
+        "#include \"../../../ext/libzip/zip.h\""
+      ],
+      [
+        "#include \"ext/libzip/zip.h\"",
+        "#include \"../../../ext/libzip/zip.h\""
+      ],
+      [
+        "#include \"Common/File/VFS/VFS.h\"",
+        "#include \"VFS.h\""
+      ],
+      [
+        "#include \"Common/File/FileUtil.h\"",
+        "#include \"../FileUtil.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../Path.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/MiscTypes.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/OpenGL/GLCommon.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"GL/glew.h\"",
+        "#include \"../../../ext/glew/GL/glew.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/gl3stub.h\"",
+        "#include \"gl3stub.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/OpenGL/GLFrameData.h": [
+      [
+        "#include \"Common/GPU/OpenGL/GLCommon.h\"",
+        "#include \"GLCommon.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/OpenGL/GLMemory.h": [
+      [
+        "#include \"Common/GPU/GPUBackendCommon.h\"",
+        "#include \"../GPUBackendCommon.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/GLCommon.h\"",
+        "#include \"GLCommon.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../../Log.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/OpenGL/GLProfiler.h": [
+      [
+        "#include \"Common/GPU/OpenGL/GLCommon.h\"",
+        "#include \"GLCommon.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/gl3stub.h\"",
+        "#include \"gl3stub.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/OpenGL/GLQueueRunner.h": [
+      [
+        "#include \"Common/GPU/OpenGL/GLCommon.h\"",
+        "#include \"GLCommon.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/GLFrameData.h\"",
+        "#include \"GLFrameData.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/GLProfiler.h\"",
+        "#include \"GLProfiler.h\""
+      ],
+      [
+        "#include \"Common/GPU/DataFormat.h\"",
+        "#include \"../DataFormat.h\""
+      ],
+      [
+        "#include \"Common/GPU/Shader.h\"",
+        "#include \"../Shader.h\""
+      ],
+      [
+        "#include \"Common/GPU/thin3d.h\"",
+        "#include \"../thin3d.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/TinySet.h\"",
+        "#include \"../../Data/Collections/TinySet.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/FastVec.h\"",
+        "#include \"../../Data/Collections/FastVec.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/OpenGL/GLRenderManager.h": [
+      [
+        "#include \"Common/GPU/MiscTypes.h\"",
+        "#include \"../MiscTypes.h\""
+      ],
+      [
+        "#include \"Common/Data/Convert/SmallDataConvert.h\"",
+        "#include \"../../Data/Convert/SmallDataConvert.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../../Log.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/GLQueueRunner.h\"",
+        "#include \"GLQueueRunner.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/GLFrameData.h\"",
+        "#include \"GLFrameData.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/GLCommon.h\"",
+        "#include \"GLCommon.h\""
+      ],
+      [
+        "#include \"Common/GPU/OpenGL/GLMemory.h\"",
+        "#include \"GLMemory.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/OpenGL/gl3stub.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../../ppsspp_config.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Shader.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanAlloc.h": [
+      [
+        "#include \"Common/GPU/Vulkan/VulkanLoader.h\"",
+        "#include \"VulkanLoader.h\""
+      ],
+      [
+        "#include \"ext/vma/vk_mem_alloc.h\"",
+        "#include \"../../../ext/vma/vk_mem_alloc.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanBarrier.h": [
+      [
+        "#include \"Common/GPU/Vulkan/VulkanLoader.h\"",
+        "#include \"VulkanLoader.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/FastVec.h\"",
+        "#include \"../../Data/Collections/FastVec.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/TinySet.h\"",
+        "#include \"../../Data/Collections/TinySet.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanContext.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../../Common.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../../Log.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanLoader.h\"",
+        "#include \"VulkanLoader.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanDebug.h\"",
+        "#include \"VulkanDebug.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanAlloc.h\"",
+        "#include \"VulkanAlloc.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanProfiler.h\"",
+        "#include \"VulkanProfiler.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanDebug.h": [
+      [
+        "#include \"Common/GPU/Vulkan/VulkanContext.h\"",
+        "#include \"VulkanContext.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanDescSet.h": [
+      [
+        "#include \"Common/Data/Collections/FastVec.h\"",
+        "#include \"../../Data/Collections/FastVec.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanContext.h\"",
+        "#include \"VulkanContext.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanFrameData.h": [
+      [
+        "#include \"Common/GPU/Vulkan/VulkanContext.h\"",
+        "#include \"VulkanContext.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/Hashmaps.h\"",
+        "#include \"../../Data/Collections/Hashmaps.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanFramebuffer.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../../Common.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanContext.h\"",
+        "#include \"VulkanContext.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanLoader.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"ext/vulkan/vulkan.h\"",
+        "#include \"../../../ext/vulkan/vulkan.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanQueueRunner.h": [
+      [
+        "#include \"Common/Thread/Promise.h\"",
+        "#include \"../../Thread/Promise.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/Hashmaps.h\"",
+        "#include \"../../Data/Collections/Hashmaps.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/FastVec.h\"",
+        "#include \"../../Data/Collections/FastVec.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanContext.h\"",
+        "#include \"VulkanContext.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanBarrier.h\"",
+        "#include \"VulkanBarrier.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanFrameData.h\"",
+        "#include \"VulkanFrameData.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanFramebuffer.h\"",
+        "#include \"VulkanFramebuffer.h\""
+      ],
+      [
+        "#include \"Common/Data/Convert/SmallDataConvert.h\"",
+        "#include \"../../Data/Convert/SmallDataConvert.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/TinySet.h\"",
+        "#include \"../../Data/Collections/TinySet.h\""
+      ],
+      [
+        "#include \"Common/GPU/DataFormat.h\"",
+        "#include \"../DataFormat.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/Vulkan/VulkanRenderManager.h": [
+      [
+        "#include \"Common/Math/Statistics.h\"",
+        "#include \"../../Math/Statistics.h\""
+      ],
+      [
+        "#include \"Common/Thread/Promise.h\"",
+        "#include \"../../Thread/Promise.h\""
+      ],
+      [
+        "#include \"Common/System/Display.h\"",
+        "#include \"../../System/Display.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanContext.h\"",
+        "#include \"VulkanContext.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanBarrier.h\"",
+        "#include \"VulkanBarrier.h\""
+      ],
+      [
+        "#include \"Common/Data/Convert/SmallDataConvert.h\"",
+        "#include \"../../Data/Convert/SmallDataConvert.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/FastVec.h\"",
+        "#include \"../../Data/Collections/FastVec.h\""
+      ],
+      [
+        "#include \"Common/Math/math_util.h\"",
+        "#include \"../../Math/math_util.h\""
+      ],
+      [
+        "#include \"Common/GPU/DataFormat.h\"",
+        "#include \"../DataFormat.h\""
+      ],
+      [
+        "#include \"Common/GPU/MiscTypes.h\"",
+        "#include \"../MiscTypes.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanQueueRunner.h\"",
+        "#include \"VulkanQueueRunner.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanFramebuffer.h\"",
+        "#include \"VulkanFramebuffer.h\""
+      ],
+      [
+        "#include \"Common/GPU/Vulkan/VulkanDescSet.h\"",
+        "#include \"VulkanDescSet.h\""
+      ],
+      [
+        "#include \"Common/GPU/thin3d.h\"",
+        "#include \"../thin3d.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/thin3d.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common.h\""
+      ],
+      [
+        "#include \"Common/GPU/DataFormat.h\"",
+        "#include \"DataFormat.h\""
+      ],
+      [
+        "#include \"Common/GPU/Shader.h\"",
+        "#include \"Shader.h\""
+      ],
+      [
+        "#include \"Common/GPU/MiscTypes.h\"",
+        "#include \"MiscTypes.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/Slice.h\"",
+        "#include \"../Data/Collections/Slice.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/FastVec.h\"",
+        "#include \"../Data/Collections/FastVec.h\""
+      ]
+    ],
+    "ppsspp/Common/GPU/thin3d_create.h": [
+      [
+        "#include \"Common/GPU/thin3d.h\"",
+        "#include \"thin3d.h\""
+      ],
+      [
+        "#include \"Common/CommonWindows.h\"",
+        "#include \"../CommonWindows.h\""
+      ]
+    ],
+    "ppsspp/Common/GraphicsContext.h": [
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"Log.h\""
+      ],
+      [
+        "#include \"Common/GPU/thin3d.h\"",
+        "#include \"GPU/thin3d.h\""
+      ],
+      [
+        "#include \"Common/TimeUtil.h\"",
+        "#include \"TimeUtil.h\""
+      ]
+    ],
+    "ppsspp/Common/Input/InputState.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common.h\""
+      ],
+      [
+        "#include \"Common/Input/KeyCodes.h\"",
+        "#include \"KeyCodes.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../Log.h\""
+      ]
+    ],
+    "ppsspp/Common/Log.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../ppsspp_config.h\""
+      ]
+    ],
+    "ppsspp/Common/Log/ConsoleListener.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../Log.h\""
+      ],
+      [
+        "#include \"Common/CommonWindows.h\"",
+        "#include \"../CommonWindows.h\""
+      ]
+    ],
+    "ppsspp/Common/Log/LogManager.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common.h\""
+      ],
+      [
+        "#include \"Common/CommonFuncs.h\"",
+        "#include \"../CommonFuncs.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../Log.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../File/Path.h\""
+      ]
+    ],
+    "ppsspp/Common/Math/SIMDHeaders.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../ppsspp_config.h\""
+      ]
+    ],
+    "ppsspp/Common/Math/lin/matrix4x4.h": [
+      [
+        "#include \"Common/Math/lin/vec3.h\"",
+        "#include \"vec3.h\""
+      ]
+    ],
+    "ppsspp/Common/MemArena.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/Common/Net/SocketCompat.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/CommonWindows.h\"",
+        "#include \"../CommonWindows.h\""
+      ]
+    ],
+    "ppsspp/Common/Render/DrawBuffer.h": [
+      [
+        "#include \"Common/Data/Color/RGBAUtil.h\"",
+        "#include \"../Data/Color/RGBAUtil.h\""
+      ],
+      [
+        "#include \"Common/Render/TextureAtlas.h\"",
+        "#include \"TextureAtlas.h\""
+      ],
+      [
+        "#include \"Common/Math/geom2d.h\"",
+        "#include \"../Math/geom2d.h\""
+      ],
+      [
+        "#include \"Common/Math/lin/matrix4x4.h\"",
+        "#include \"../Math/lin/matrix4x4.h\""
+      ],
+      [
+        "#include \"Common/GPU/thin3d.h\"",
+        "#include \"../GPU/thin3d.h\""
+      ]
+    ],
+    "ppsspp/Common/Render/Text/Font.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../../Common.h\""
+      ],
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/Render/TextureAtlas.h\"",
+        "#include \"../TextureAtlas.h\""
+      ],
+      [
+        "#include \"Common/Data/Hash/Hash.h\"",
+        "#include \"../../Data/Hash/Hash.h\""
+      ]
+    ],
+    "ppsspp/Common/Render/Text/draw_text.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/Data/Text/WrapText.h\"",
+        "#include \"../../Data/Text/WrapText.h\""
+      ],
+      [
+        "#include \"Common/Render/DrawBuffer.h\"",
+        "#include \"../DrawBuffer.h\""
+      ],
+      [
+        "#include \"Common/Render/Text/Font.h\"",
+        "#include \"Font.h\""
+      ]
+    ],
+    "ppsspp/Common/Render/Text/draw_text_cocoa.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/Render/Text/draw_text.h\"",
+        "#include \"draw_text.h\""
+      ]
+    ],
+    "ppsspp/Common/Serialize/Serializer.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../Log.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../File/Path.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/LinkedList.h\"",
+        "#include \"../Data/Collections/LinkedList.h\""
+      ]
+    ],
+    "ppsspp/Common/Swap.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/Common/System/Display.h": [
+      [
+        "#include \"Common/Math/lin/matrix4x4.h\"",
+        "#include \"../Math/lin/matrix4x4.h\""
+      ],
+      [
+        "#include \"Common/GPU/MiscTypes.h\"",
+        "#include \"../GPU/MiscTypes.h\""
+      ],
+      [
+        "#include \"Common/Math/geom2d.h\"",
+        "#include \"../Math/geom2d.h\""
+      ]
+    ],
+    "ppsspp/Common/System/OSD.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common.h\""
+      ]
+    ],
+    "ppsspp/Common/System/Request.h": [
+      [
+        "#include \"Common/System/System.h\"",
+        "#include \"System.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../File/Path.h\""
+      ]
+    ],
+    "ppsspp/Common/Thread/Promise.h": [
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../Log.h\""
+      ],
+      [
+        "#include \"Common/Thread/Channel.h\"",
+        "#include \"Channel.h\""
+      ],
+      [
+        "#include \"Common/Thread/ThreadManager.h\"",
+        "#include \"ThreadManager.h\""
+      ]
+    ],
+    "ppsspp/Common/UI/Screen.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common.h\""
+      ],
+      [
+        "#include \"Common/Input/InputState.h\"",
+        "#include \"../Input/InputState.h\""
+      ],
+      [
+        "#include \"Common/System/System.h\"",
+        "#include \"../System/System.h\""
+      ]
+    ],
+    "ppsspp/Core/Config.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../Common/File/Path.h\""
+      ],
+      [
+        "#include \"Common/Math/geom2d.h\"",
+        "#include \"../Common/Math/geom2d.h\""
+      ],
+      [
+        "#include \"Core/ConfigValues.h\"",
+        "#include \"ConfigValues.h\""
+      ]
+    ],
+    "ppsspp/Core/ConfigSettings.h": [
+      [
+        "#include \"Core/ConfigValues.h\"",
+        "#include \"ConfigValues.h\""
+      ]
+    ],
+    "ppsspp/Core/ConfigValues.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common/Common.h\""
+      ],
+      [
+        "#include \"Common/CommonFuncs.h\"",
+        "#include \"../Common/CommonFuncs.h\""
+      ]
+    ],
+    "ppsspp/Core/Core.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/Core/CoreParameter.h": [
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../Common/File/Path.h\""
+      ],
+      [
+        "#include \"Core/Compatibility.h\"",
+        "#include \"Compatibility.h\""
+      ],
+      [
+        "#include \"Core/Loaders.h\"",
+        "#include \"Loaders.h\""
+      ]
+    ],
+    "ppsspp/Core/CoreTiming.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/Data/Collections/LinkedList.h\"",
+        "#include \"../Common/Data/Collections/LinkedList.h\""
+      ]
+    ],
+    "ppsspp/Core/CwCheat.h": [
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../Common/File/Path.h\""
+      ],
+      [
+        "#include \"Core/MemMap.h\"",
+        "#include \"MemMap.h\""
+      ]
+    ],
+    "ppsspp/Core/Debugger/DebugInterface.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/Core/ELF/ParamSFO.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../../Common/Log.h\""
+      ]
+    ],
+    "ppsspp/Core/HLE/KernelThreadDebugInterface.h": [
+      [
+        "#include \"Core/HLE/PSPThreadContext.h\"",
+        "#include \"PSPThreadContext.h\""
+      ],
+      [
+        "#include \"Core/MIPS/MIPSDebugInterface.h\"",
+        "#include \"../MIPS/MIPSDebugInterface.h\""
+      ]
+    ],
+    "ppsspp/Core/HLE/PSPThreadContext.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/Core/HLE/proAdhoc.h": [
+      [
+        "#include \"Common/Net/SocketCompat.h\"",
+        "#include \"../../Common/Net/SocketCompat.h\""
+      ],
+      [
+        "#include \"Common/Net/Resolve.h\"",
+        "#include \"../../Common/Net/Resolve.h\""
+      ],
+      [
+        "#include \"Common/Serialize/Serializer.h\"",
+        "#include \"../../Common/Serialize/Serializer.h\""
+      ],
+      [
+        "#include \"Core/MemMap.h\"",
+        "#include \"../MemMap.h\""
+      ],
+      [
+        "#include \"Core/HLE/sceKernelThread.h\"",
+        "#include \"sceKernelThread.h\""
+      ],
+      [
+        "#include \"Core/HLE/sceKernel.h\"",
+        "#include \"sceKernel.h\""
+      ],
+      [
+        "#include \"Core/HLE/sceKernelMutex.h\"",
+        "#include \"sceKernelMutex.h\""
+      ],
+      [
+        "#include \"Core/HLE/sceUtility.h\"",
+        "#include \"sceUtility.h\""
+      ]
+    ],
+    "ppsspp/Core/HLE/sceCtrl.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/Core/HLE/sceKernel.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/Log.h\"",
+        "#include \"../../Common/Log.h\""
+      ],
+      [
+        "#include \"Common/Swap.h\"",
+        "#include \"../../Common/Swap.h\""
+      ]
+    ],
+    "ppsspp/Core/HLE/sceKernelThread.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Core/HLE/sceKernel.h\"",
+        "#include \"sceKernel.h\""
+      ],
+      [
+        "#include \"Core/HLE/PSPThreadContext.h\"",
+        "#include \"PSPThreadContext.h\""
+      ],
+      [
+        "#include \"Core/HLE/KernelThreadDebugInterface.h\"",
+        "#include \"KernelThreadDebugInterface.h\""
+      ]
+    ],
+    "ppsspp/Core/HLE/sceNet.h": [
+      [
+        "#include \"Core/HLE/proAdhoc.h\"",
+        "#include \"proAdhoc.h\""
+      ],
+      [
+        "#include \"Core/HLE/NetInetConstants.h\"",
+        "#include \"NetInetConstants.h\""
+      ]
+    ],
+    "ppsspp/Core/HLE/sceNetAdhoc.h": [
+      [
+        "#include \"Core/HLE/proAdhoc.h\"",
+        "#include \"proAdhoc.h\""
+      ]
+    ],
+    "ppsspp/Core/HW/MemoryStick.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/Core/Loaders.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../Common/File/Path.h\""
+      ],
+      [
+        "#include \"Common/File/VFS/ZipFileReader.h\"",
+        "#include \"../Common/File/VFS/ZipFileReader.h\""
+      ]
+    ],
+    "ppsspp/Core/MIPS/MIPS.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Core/Opcode.h\"",
+        "#include \"../Opcode.h\""
+      ]
+    ],
+    "ppsspp/Core/MIPS/MIPSDebugInterface.h": [
+      [
+        "#include \"Common/Math/expression_parser.h\"",
+        "#include \"../../Common/Math/expression_parser.h\""
+      ],
+      [
+        "#include \"Core/MIPS/MIPS.h\"",
+        "#include \"MIPS.h\""
+      ],
+      [
+        "#include \"Core/Debugger/DebugInterface.h\"",
+        "#include \"../Debugger/DebugInterface.h\""
+      ]
+    ],
+    "ppsspp/Core/MIPS/MIPSTables.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Core/MIPS/MIPS.h\"",
+        "#include \"MIPS.h\""
+      ]
+    ],
+    "ppsspp/Core/MemMap.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common/Common.h\""
+      ],
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/Swap.h\"",
+        "#include \"../Common/Swap.h\""
+      ],
+      [
+        "#include \"Core/Opcode.h\"",
+        "#include \"Opcode.h\""
+      ]
+    ],
+    "ppsspp/Core/Opcode.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/Core/RetroAchievements.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Core/Loaders.h\"",
+        "#include \"Loaders.h\""
+      ]
+    ],
+    "ppsspp/Core/SaveState.h": [
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../Common/File/Path.h\""
+      ],
+      [
+        "#include \"Common/Serialize/Serializer.h\"",
+        "#include \"../Common/Serialize/Serializer.h\""
+      ]
+    ],
+    "ppsspp/Core/System.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../Common/File/Path.h\""
+      ],
+      [
+        "#include \"Core/CoreParameter.h\"",
+        "#include \"CoreParameter.h\""
+      ],
+      [
+        "#include \"Core/ConfigValues.h\"",
+        "#include \"ConfigValues.h\""
+      ],
+      [
+        "#include \"Core/Util/PathUtil.h\"",
+        "#include \"Util/PathUtil.h\""
+      ]
+    ],
+    "ppsspp/Core/Util/DarwinFileSystemServices.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../../Common/File/Path.h\""
+      ],
+      [
+        "#include \"Common/System/Request.h\"",
+        "#include \"../../Common/System/Request.h\""
+      ]
+    ],
+    "ppsspp/Core/Util/PathUtil.h": [
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../../Common/File/Path.h\""
+      ]
+    ],
+    "ppsspp/GPU/Common/GPUDebugInterface.h": [
+      [
+        "#include \"Common/Math/expression_parser.h\"",
+        "#include \"../../Common/Math/expression_parser.h\""
+      ],
+      [
+        "#include \"Core/MemMap.h\"",
+        "#include \"../../Core/MemMap.h\""
+      ],
+      [
+        "#include \"GPU/GPU.h\"",
+        "#include \"../GPU.h\""
+      ],
+      [
+        "#include \"GPU/GPUDefinitions.h\"",
+        "#include \"../GPUDefinitions.h\""
+      ],
+      [
+        "#include \"GPU/GPUState.h\"",
+        "#include \"../GPUState.h\""
+      ],
+      [
+        "#include \"GPU/ge_constants.h\"",
+        "#include \"../ge_constants.h\""
+      ],
+      [
+        "#include \"GPU/Debugger/Debugger.h\"",
+        "#include \"../Debugger/Debugger.h\""
+      ]
+    ],
+    "ppsspp/GPU/Debugger/Breakpoints.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/Math/expression_parser.h\"",
+        "#include \"../../Common/Math/expression_parser.h\""
+      ],
+      [
+        "#include \"GPU/Common/GPUDebugInterface.h\"",
+        "#include \"../Common/GPUDebugInterface.h\""
+      ]
+    ],
+    "ppsspp/GPU/Debugger/Debugger.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/GPU/Debugger/Record.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"GPU/Debugger/RecordFormat.h\"",
+        "#include \"RecordFormat.h\""
+      ]
+    ],
+    "ppsspp/GPU/Debugger/RecordFormat.h": [
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../../Common/CommonTypes.h\""
+      ]
+    ],
+    "ppsspp/GPU/GPUCommon.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common/Common.h\""
+      ],
+      [
+        "#include \"Common/Swap.h\"",
+        "#include \"../Common/Swap.h\""
+      ],
+      [
+        "#include \"Core/MemMap.h\"",
+        "#include \"../Core/MemMap.h\""
+      ],
+      [
+        "#include \"Common/MemoryUtil.h\"",
+        "#include \"../Common/MemoryUtil.h\""
+      ],
+      [
+        "#include \"GPU/GPU.h\"",
+        "#include \"GPU.h\""
+      ],
+      [
+        "#include \"GPU/Debugger/Record.h\"",
+        "#include \"Debugger/Record.h\""
+      ],
+      [
+        "#include \"GPU/Debugger/Breakpoints.h\"",
+        "#include \"Debugger/Breakpoints.h\""
+      ],
+      [
+        "#include \"GPU/GPUDefinitions.h\"",
+        "#include \"GPUDefinitions.h\""
+      ],
+      [
+        "#include \"GPU/Common/GPUDebugInterface.h\"",
+        "#include \"Common/GPUDebugInterface.h\""
+      ]
+    ],
+    "ppsspp/GPU/GPUDefinitions.h": [
+      [
+        "#include \"Common/Common.h\"",
+        "#include \"../Common/Common.h\""
+      ],
+      [
+        "#include \"Core/MemMap.h\"",
+        "#include \"../Core/MemMap.h\""
+      ]
+    ],
+    "ppsspp/GPU/GPUState.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../ppsspp_config.h\""
+      ],
+      [
+        "#include \"Common/CommonTypes.h\"",
+        "#include \"../Common/CommonTypes.h\""
+      ],
+      [
+        "#include \"Common/Swap.h\"",
+        "#include \"../Common/Swap.h\""
+      ],
+      [
+        "#include \"GPU/GPU.h\"",
+        "#include \"GPU.h\""
+      ],
+      [
+        "#include \"GPU/ge_constants.h\"",
+        "#include \"ge_constants.h\""
+      ],
+      [
+        "#include \"GPU/Common/ShaderCommon.h\"",
+        "#include \"Common/ShaderCommon.h\""
+      ],
+      [
+        "#include \"Common/Math/SIMDHeaders.h\"",
+        "#include \"../Common/Math/SIMDHeaders.h\""
+      ]
+    ],
+    "ppsspp/UI/Background.h": [
+      [
+        "#include \"Common/File/Path.h\"",
+        "#include \"../Common/File/Path.h\""
+      ],
+      [
+        "#include \"Common/Math/lin/vec3.h\"",
+        "#include \"../Common/Math/lin/vec3.h\""
+      ]
+    ],
+    "ppsspp/ext/vma/vk_mem_alloc.h": [
+      [
+        "#include <vulkan/vulkan.h>",
+        "#include \"../vulkan/vulkan.h\""
+      ],
+      [
+        "#include <vulkan/vulkan_win32.h>",
+        "#include \"../vulkan/vulkan_win32.h\""
+      ]
+    ],
+    "ppsspp/ext/xxhash.h": [
+      [
+        "#include \"ppsspp_config.h\"",
+        "#include \"../ppsspp_config.h\""
+      ]
+    ]
+  },
+  "module_requires": [
+    "cplusplus"
+  ],
+  "module_headers": [
+    "ppsspp/ppsspp_config.h",
+    "ppsspp/Common/CommonTypes.h"
+  ],
+  "smoke": "smoke/main.cpp",
+  "smoke_flags": [
+    "-std=gnu++17"
+  ],
+  "link": [
+    "c++",
+    "z"
+  ]
+}
