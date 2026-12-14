@@ -3,6 +3,12 @@
   "compiler": "clang",
   "engine": "ppsspp",
   "revision": "992efba2b349f56fac223dc4a83941495b35acec",
+  "exclude_sdks": [
+    "xros",
+    "xrsimulator",
+    "watchos",
+    "watchsimulator"
+  ],
   "license": [
     "ppsspp/LICENSE.TXT",
     "ppsspp/ext/SPIRV-Cross/LICENSE",

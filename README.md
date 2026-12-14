@@ -65,7 +65,7 @@ bridge already does; `smoke/main.cpp` stubs every one of them:
   `System_AskForPermission`, `System_GetPermissionStatus`, `System_Vibrate`,
   `System_Notify`, `System_MakeRequest`, `System_LaunchUrl` and
   `System_CreateAudioBackend`;
-- on the iOS code path (iOS, tvOS, Mac Catalyst, visionOS and watchOS):
+- on the iOS code path (iOS, tvOS and Mac Catalyst):
   `System_GetCameraDeviceList`, `copyDeepLinkForPath` and `bindDefaultFBO`;
 - on Apple platforms: the `MemArena` methods (Provenance's
   `MemArenaDarwin.cpp`), `TextDrawerCocoa` (upstream's
@@ -86,13 +86,12 @@ sources.
 | tvOS | 17 | arm64 device, arm64 and x86_64 simulator |
 | macOS | 14 | arm64 and x86_64 |
 | Mac Catalyst | 17 | arm64 and x86_64 |
-| visionOS | 1 | arm64 device and simulator |
-| watchOS | 9 | arm64_32 device, arm64 and x86_64 simulator |
 
-macOS, visionOS and watchOS have no OpenGL ES. On those platforms the GL backend
-compiles against the Khronos headers in `provenance/compat/gles` and links
-inert stubs from `provenance/compat/gles/gl_stubs.c`; use the Vulkan backend
-there. Provenance ships PPSSPP only on iOS and tvOS.
+macOS has no OpenGL ES. There the GL backend compiles against the Khronos
+headers in `provenance/compat/gles` and links inert stubs from
+`provenance/compat/gles/gl_stubs.c`; use the Vulkan backend there. visionOS and
+watchOS are not built (`exclude_sdks` in engine.json): the visionOS SDK marks the
+OpenGL ES calls the GL backend makes unavailable. Provenance ships PPSSPP only on iOS and tvOS.
 
 ## Layout
 
