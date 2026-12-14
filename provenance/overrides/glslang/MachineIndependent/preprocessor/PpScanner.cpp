@@ -1066,10 +1066,10 @@ int TPpContext::tStringInput::scan(TPpToken* ppToken)
                                         break;
                                     }
                                     numDigits++;
-                                    // Saturate instead of overflowing int; any
-                                    // value past 0xFF is out of range anyway.
-                                    if (ch <= 0xFFFFFF)
-                                        ch = ch * 0x10 + nextCh;
+                                    // Keep only the low byte, which is all the
+                                    // (char) store below ever used, so a long run
+                                    // of digits can't overflow int.
+                                    ch = ((ch << 4) | nextCh) & 0xFF;
                                 }
                                 if (numDigits == 0) {
                                     pp->parseContext.ppError(ppToken->loc, "Expected hex value in escape sequence", "string", "");

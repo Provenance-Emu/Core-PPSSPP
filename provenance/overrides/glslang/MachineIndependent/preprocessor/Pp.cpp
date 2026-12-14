@@ -511,16 +511,16 @@ int TPpContext::eval(int token, int precedence, bool shortCircuit, int& res, boo
             break;
         int leftSide = res;
 
-        // Setup short-circuiting, needed for ES, unless already in a short circuit.
-        // (Once in a short-circuit, can't turn off again, until that whole subexpression is done.
-        if (! shortCircuit) {
-            if ((token == PpAtomOr  && leftSide != 0) ||
-                (token == PpAtomAnd && leftSide == 0))
-                shortCircuit = true;
-        }
+        // Short-circuiting, needed for ES: the right operand is skipped when the
+        // whole expression already is, or when this operator's left side decides it.
+        // The flag is local to the right operand, so later operators in the same
+        // expression are evaluated (and diagnosed) normally.
+        bool const skipRight = shortCircuit ||
+                               (token == PpAtomOr  && leftSide != 0) ||
+                               (token == PpAtomAnd && leftSide == 0);
 
         token = scanToken(ppToken);
-        token = eval(token, binop[op].precedence, shortCircuit, res, err, ppToken);
+        token = eval(token, binop[op].precedence, skipRight, res, err, ppToken);
 
         if (binop[op].op == op_div || binop[op].op == op_mod) {
             if (res == 0) {
@@ -732,11 +732,19 @@ int TPpContext::CPPline(TPpToken* ppToken)
     disableEscapeSequences = false;
     if (! lineErr) {
         lineToken = lineRes;
+        // Adjust in a wider type: the evaluator wraps, so lineRes can sit at INT_MAX
+        // or INT_MIN, and the adjustment or the following newline would overflow.
+        long long line = lineRes;
         if (token == '\n')
-            ++lineRes;
+            ++line;
 
         if (parseContext.lineDirectiveShouldSetNextLine())
-            --lineRes;
+            --line;
+        if (line <= INT_MIN || line >= INT_MAX) {
+            parseContext.ppError(directiveLoc, "line number out of range", "#line", "");
+            line = parseContext.getCurrentLoc().line;
+        }
+        lineRes = (int)line;
         parseContext.setCurrentLine(lineRes);
 
         if (token != '\n') {
