@@ -740,14 +740,18 @@ int TPpContext::CPPline(TPpToken* ppToken)
 
         if (parseContext.lineDirectiveShouldSetNextLine())
             --line;
-        if (line <= INT_MIN || line >= INT_MAX) {
+        // Leave half the int range as headroom, so the scanner's own newline
+        // counting after the directive can't overflow either. A rejected
+        // directive changes nothing and doesn't reach the callback.
+        if (line < INT_MIN / 2 || line > INT_MAX / 2) {
             parseContext.ppError(directiveLoc, "line number out of range", "#line", "");
-            line = parseContext.getCurrentLoc().line;
+            lineErr = true;
+        } else {
+            lineRes = (int)line;
+            parseContext.setCurrentLine(lineRes);
         }
-        lineRes = (int)line;
-        parseContext.setCurrentLine(lineRes);
 
-        if (token != '\n') {
+        if (! lineErr && token != '\n') {
 #ifndef GLSLANG_WEB
             if (token == PpAtomConstString) {
                 parseContext.ppRequireExtensions(directiveLoc, 1, &E_GL_GOOGLE_cpp_style_line_directive, "filename-based #line");
