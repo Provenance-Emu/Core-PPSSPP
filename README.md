@@ -89,9 +89,10 @@ sources.
 
 macOS has no OpenGL ES. There the GL backend compiles against the Khronos
 headers in `provenance/compat/gles` and links inert stubs from
-`provenance/compat/gles/gl_stubs.c`; use the Vulkan backend there. visionOS and
-watchOS are not built (`exclude_sdks` in engine.json): the visionOS SDK marks the
-OpenGL ES calls the GL backend makes unavailable. Provenance ships PPSSPP only on iOS and tvOS.
+`provenance/compat/gles/gl_stubs.c`; use the Vulkan backend there. On visionOS the SDK ships unavailable GL
+declarations. The vision include directory selects Khronos headers for that
+backend so it links against the existing weak stubs. Use Vulkan on visionOS.
+watchOS remains excluded.
 
 ## Layout
 

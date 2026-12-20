@@ -6,7 +6,7 @@ import PackageDescription
 // a branch.
 let package = Package(
     name: "Core-PPSSPP",
-    platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14), .macCatalyst(.v17)],
+    platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14), .macCatalyst(.v17), .visionOS(.v1)],
     products: [.library(name: "libppsspp", targets: ["libppsspp"])],
     targets: [
         .binaryTarget(

@@ -4,8 +4,6 @@
   "engine": "ppsspp",
   "revision": "992efba2b349f56fac223dc4a83941495b35acec",
   "exclude_sdks": [
-    "xros",
-    "xrsimulator",
     "watchos",
     "watchsimulator"
   ],
@@ -33,6 +31,7 @@
     "-DPNG_ARM_NEON_OPT=0",
     "-DUSING_GLES2",
     "-D__STDC_CONSTANT_MACROS",
+    "-Iprovenance/compat/vision",
     "-idirafter",
     "provenance/compat/gles"
   ],
